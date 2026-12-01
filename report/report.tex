@@ -1,0 +1,355 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{float}
+\setlist{itemsep=1pt, topsep=2pt, parsep=0pt}
+
+\title{Structure vs.\ Self-Defined Circles in Facebook Ego-Networks}
+\author{Chiemerie Obijiaku \\ Reg. No. 202492457 \\ COMP 6917 --- Final Project Report}
+\date{Fall 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\section*{Research question}
+Do communities found from network structure alone match the circles users
+define for themselves, and which profile features explain where they
+diverge? This report works through the course's six-step workflow
+(dataset, graph model, metrics, algorithms, discovered knowledge,
+understanding) to answer it.
+
+\section{Dataset}
+I use the SNAP \emph{ego-Facebook} dataset, introduced by McAuley and
+Leskovec~\cite{mcauley2012} for exactly this community-vs-circle task: an
+undirected friendship graph combining 10 anonymized Facebook ego-networks,
+$|V|=4039$, $|E|=88{,}234$, a single connected component. Each ego-network
+ships \emph{ground-truth social circles} (user-curated friend groups) and
+anonymized per-user profile features (education, work, hometown, gender,
+locale, languages, and similar), letting structural results be checked
+against both real community labels and real attribute data, instead of
+relying on modularity scores alone. Coverage of the labels varies: in nine
+egos 46--100\% of friends belong to at least one circle, but in ego 3437
+only 18\% (97 of 547) do.
+
+\section{Graph model}
+A simple, undirected, unweighted graph $G=(V,E)$: vertices are anonymized
+users, edges are mutual friendships. Two graphs are used throughout: the
+\emph{combined graph} (all 10 ego-networks merged, used for degree
+distribution, small-world, and centrality analysis) and 10 separate
+\emph{per-ego graphs} (used for community detection, since circles and
+feature indices are defined per ego, not on the merged graph). Each
+per-ego graph is reconstructed by adding the ego node, connected to every
+friend listed in its \texttt{.feat} file --- SNAP's \texttt{.edges} files
+never list ego--friend edges, since they are implied by construction.
+
+An important property of this model follows from how the data were
+collected: the combined graph is a \emph{union of ego-networks}. Each ego is
+adjacent to every node in its own network by construction, and most paths
+between two different ego-networks pass through an ego. Results that
+depend on the egos are therefore partly properties of the sampling, and
+are reported with and without the 10 ego nodes.
+
+\section{Metrics}
+Degree distribution (with a power-law tail test); clustering coefficient,
+diameter, average shortest path length, and the small-world coefficient
+$\sigma$; degree, betweenness, and PageRank centrality; community structure
+via modularity maximization, scored against ground-truth circles with
+best-match Jaccard similarity and overlapping normalized mutual information
+(NMI); and the feature homogeneity of circles, compared against
+size-matched random groups, to connect structural and attribute-based
+notions of ``community.''
+
+\section{Algorithms implemented}
+Per the proposal, breadth-first search and Brandes' betweenness-centrality
+algorithm \cite{brandes2001} are hand-implemented (\texttt{algorithms.py}),
+along with the PageRank solver from Assignment 3, adapted for undirected
+graphs by feeding each edge to the solver in both directions. Both
+hand-implementations were cross-checked against \texttt{networkx}'s
+reference implementations on the karate-club graph and a random graph
+before being trusted at scale (maximum difference $\approx 10^{-14}$,
+floating-point noise only). Diameter and average path length use exact
+all-pairs BFS with the hand-implemented routine (about 30\,s per graph on
+the 4039-node graph), so no sampling or approximation was needed.
+
+Louvain modularity maximization uses \texttt{python-louvain}. Louvain is
+randomized, so a fixed seed is used and the resulting partition is cached
+and shared by every downstream analysis (\texttt{partitions.py}); the
+reported match scores are also rerun over 20 seeds to measure their
+stability. The resolution sweep in Section~\ref{sec:louvain} uses
+\texttt{networkx}'s Louvain instead, because \texttt{python-louvain} applies
+its resolution parameter inconsistently for $\gamma\neq1$ (to the null-model
+term when moving nodes, but to the internal-edge term when deciding whether
+a pass improved modularity), which produced non-monotonic,
+singleton-heavy partitions in testing. Overlapping NMI uses \texttt{cdlib}'s
+implementation of the Lan\-chi\-net\-ti--For\-tu\-na\-to--Kert\'esz (LFK) measure,
+sanity-checked on toy covers (identical covers score 1.0, a shuffled cover
+scores near 0) before use. The feature analysis uses a Monte Carlo null
+model: 500 random same-size groups per circle, drawn from the same ego's
+friends (Section~\ref{sec:features}).
+
+\section{Discovered knowledge}
+
+\subsection{Degree distribution: heavy-tailed, but not simply ``scale-free''}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.58\linewidth]{../figures/degree_ccdf.png}
+\caption{Degree CCDF: the real graph (with and without ego nodes) has a
+long heavy tail, clearly distinct from the narrow Erd\H{o}s--R\'enyi curve,
+and close to the configuration-model baseline (which preserves the real
+degree sequence by construction).}
+\label{fig:ccdf}
+\end{figure}
+A maximum-likelihood power-law fit (Figure~\ref{fig:ccdf}) gives
+$\alpha=2.51$, $k_{\min}=47$. Directly comparing against a lognormal
+alternative, the power law is \emph{rejected}: the log-likelihood ratio is
+$-7.92$ in the lognormal's favor, with $p < 10^{-14}$ (and $-10.0$,
+$p<10^{-22}$, with egos removed). The degree distribution is heavy-tailed
+but better described by a lognormal than a strict power law --- a common
+finding for real social networks, and a more defensible claim than
+asserting ``scale-free'' from a log-log plot alone.
+
+Removing the 10 ego nodes drops the maximum degree from $1045$ to $293$:
+the extreme end of the tail is a data-collection artifact of how
+ego-networks are assembled, not organic popularity.
+
+\subsection{Small-world structure}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+ & $n$ & clustering $C$ & diameter & avg.\ path $L$ \\
+\midrule
+ego-Facebook (combined) & 4039 & 0.606 & 8 & 3.69 \\
+ego-Facebook (10 egos removed, largest comp.) & 3732 & 0.534 & 17 & 5.34 \\
+Erd\H{o}s--R\'enyi (analytical, matched $n,\langle k\rangle$) & 4039 & 0.011 & --- & 2.20 \\
+configuration model (real degree seq., mean of 3) & 4039 & 0.054 & 6 & 2.63 \\
+\bottomrule
+\end{tabular}
+\caption{Small-world comparison. $C$ is the average local clustering
+coefficient (global transitivity: 0.519 real vs.\ 0.051 configuration
+model). All path lengths are exact all-pairs BFS, not estimates.}
+\label{tab:smallworld}
+\end{table}
+The real graph's clustering is $56\times$ the Erd\H{o}s--R\'enyi baseline,
+but that comparison is confounded by degree heterogeneity. The
+configuration model controls for this by preserving the exact degree
+sequence: against it, clustering is still $11\times$ higher
+($0.606$ vs.\ $0.054$), while paths are only $1.4\times$ longer ($3.69$
+vs.\ $2.63$). The small-world coefficient
+$\sigma = (C/C_{\text{rand}})/(L/L_{\text{rand}})$ \cite{humphries2008} is
+$7.9$ against the configuration model ($33$ against Erd\H{o}s--R\'enyi),
+well above the threshold $\sigma>1$, so the small-world signature holds
+under the fairer baseline.
+
+Removing the 10 egos fragments the graph into 91 components (the largest
+holding 3732 of 4029 remaining nodes, 76 fully isolated), and on that
+largest component the diameter more than doubles ($8\to 17$) and the
+average path length rises 45\% ($3.69\to 5.34$). Given the graph model
+(Section~2), this is expected rather than a discovery about Facebook:
+the 10 ego-networks were joined largely through their egos, so the egos
+are the main shortcuts \emph{between} them. The result quantifies how much
+of the combined graph's short path length is owed to the collection
+procedure.
+
+\subsection{Centrality: ego-dominated rankings}
+Across degree, betweenness, and PageRank, the top ranks are overwhelmingly
+ego nodes: all of the top 5 by degree, 4 of the top 5 by betweenness (the
+exception, node 1085, ranks 5th), and 9 of the top 9 by PageRank (the 10th
+ego ranks 11th). This is the same collection artifact seen in the degree
+tail and the path lengths, now visible in every centrality measure.
+Rankings restricted to non-ego users are reported separately in
+\texttt{results/centrality\_top20.json} for this reason.
+
+The proposal predicted PageRank would track degree closely on an
+undirected graph. The rank correlation confirms this (Spearman
+$\rho=0.85$, both with and without egos), while the linear Pearson
+correlation is lower ($r=0.68$; $0.69$ without egos). The gap is not caused
+by the ego hubs --- removing them leaves both values essentially unchanged --- but by a
+nonlinear relationship: with damping $0.85$, a node's PageRank also depends
+on its neighbors' degrees, so hubs whose friends are themselves poorly
+connected (e.g.\ ego 3437, 4th by degree but 1st by PageRank) depart from a
+straight line while the ordering of nodes is largely preserved.
+
+\subsection{Community detection vs.\ ground-truth circles}
+\label{sec:louvain}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{../figures/circles_vs_communities.png}
+\caption{(a) Number of user-defined circles vs.\ Louvain communities per ego
+($\gamma=1$, seed 42). (b) Overlapping NMI per ego: mean (dot) and full range
+(bar) over 20 Louvain seeds. Egos sorted by mean NMI.}
+\label{fig:circlecount}
+\end{figure}
+Louvain was run separately on each of the 10 per-ego graphs and scored
+against that ego's circles, restricted to the labeled-node universe.
+Agreement is partial and varies widely by ego: mean overlapping NMI over 20
+seeds ranges from $0.08$ (ego 0) to $0.50$ (ego 414)
+(Figure~\ref{fig:circlecount}b). The seed matters: per-ego NMI varies
+by up to $\pm0.06$ (standard deviation, egos 348 and 3980), and single runs
+of the same ego differ by as much as $0.22$ (ego 348: $0.18$--$0.40$), so
+single-run scores should not be compared across egos to the second
+decimal. Despite modest NMI, most circles are recovered far better than
+chance: comparing each circle's best-match Jaccard with that of random
+same-size groups of labeled friends scored against the same partition,
+62\% of the 146 circles with $\geq3$ members match at $z>2$.
+
+Users define many more circles (7--46) than Louvain finds (4--8 at
+$\gamma=1$), which suggests a granularity mismatch: perhaps modularity
+maximization merges users' fine-grained groups. A resolution sweep tests
+this directly (Figure~\ref{fig:sweep}), and the answer is mostly no.
+Raising $\gamma$ to produce many more communities (up to 211) improves NMI
+for only one ego (3980: $0.11\to0.39$); for most egos NMI falls, most
+sharply for ego 1912, the ego with the most circles ($0.30\to0.08$ as the
+community count goes from 4 to 211). For seven of the ten egos the best NMI
+occurs at the \emph{coarsest} setting tested ($\gamma=0.5$).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{../figures/resolution_sweep.png}
+\caption{Overlapping NMI as a function of the Louvain resolution $\gamma$
+(networkx implementation, seed 42); larger $\gamma$ gives more, smaller
+communities. The annotation gives the community count at $\gamma=0.5$ and
+$\gamma=5$.}
+\label{fig:sweep}
+\end{figure}
+
+A more plausible reading is that circles are not a partition at any
+granularity. They overlap and nest: a quarter of the circles (36 of 146)
+lie at least 80\% inside a larger circle of the same ego, and in egos 348
+and 686 at least 80\% of labeled friends belong to more than one circle. A
+single partition can match either the broad umbrella circles or their
+sub-groups, not both, which caps the achievable NMI no matter how
+$\gamma$ is tuned. With only ten egos this explanation is descriptive, not
+tested.
+
+\subsection{Feature homogeneity and structural match}
+\label{sec:features}
+For every circle with at least 3 members I measured its \emph{feature
+homogeneity}: the fraction of members sharing the single most common value
+in the circle's most homogeneous feature category (e.g.\ the same
+\texttt{education;school}). The question is whether circles whose members
+share real-world attributes are also the ones Louvain recovers.
+
+Taken at face value, the raw numbers suggest a weak \emph{negative}
+relationship (Spearman $\rho=-0.23$, $p=0.006$, $n=146$;
+Figure~\ref{fig:scatter}a). That relationship is an artifact of circle
+size, which drives both measures in opposite directions. Large circles
+reach higher best-match Jaccard ($\rho=+0.57$ with log size), because a
+small circle sitting inside a large community has a low Jaccard ceiling.
+Small circles reach higher raw homogeneity ($\rho=-0.47$ with log size),
+because a maximum over ${\sim}10$--$20$ categories is easily 100\% for
+three or four people, and some values (one locale, for example) are shared
+by nearly everyone in an ego network anyway. Controlling for log size
+removes the raw correlation entirely (partial $\rho=+0.06$, $p=0.48$).
+
+To remove both biases, each circle was compared with 500 random groups of
+the same size drawn from the same ego, giving an \emph{excess homogeneity}
+(observed minus the random-group mean) and, likewise, an \emph{excess
+Jaccard}. Two findings follow.
+
+\begin{itemize}
+\item \textbf{Circles are only modestly more homogeneous than chance.}
+Although 46\% of circles are 100\% homogeneous on some category, the mean
+excess homogeneity is just $+0.05$, and only 13\% of circles exceed random
+groups at $z>2$. Ego 1912's \texttt{circle17}, for instance, is a 4-person
+circle that is 100\% homogeneous on education type, gender, and locale ---
+but random 4-person groups from the same ego average $0.94$ on the same
+statistic ($z=0.57$).
+\item \textbf{Feature coherence does not reliably predict structural
+detectability.} After correction the relationship is weak and, if
+anything, positive: Spearman $\rho=+0.13$ ($p=0.11$; partial on log size
+$\rho=+0.14$, $p=0.10$; Figure~\ref{fig:scatter}b). Within individual
+egos the sign is positive in 7 of 10, but significant only in ego 1912
+($\rho=+0.45$, $p=0.005$, $n=39$).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{../figures/jaccard_vs_homogeneity.png}
+\caption{Each point is one circle with $\geq3$ members (146 circles across
+10 egos), shaded by size. (a) Raw homogeneity vs.\ raw Jaccard: the apparent
+negative trend comes from small circles (light) being both highly
+homogeneous and poorly matched. (b) Both measures expressed as excess over
+500 random same-size groups from the same ego.}
+\label{fig:scatter}
+\end{figure}
+
+The best-matched circles make the same point. Exact matches (Jaccard
+$=1.0$: ego 698's \texttt{circle8}, 8 people, and ego 3437's
+\texttt{circle16}, 3 people) are no more feature-homogeneous than random
+groups of their size ($z=0.31$ and $0.37$), yet they are recovered
+far above chance ($z\approx15$ for Jaccard). What makes them recoverable is
+that they are distinct, densely connected cuts in the friendship graph, not
+that their members are alike on paper.
+
+\section{Generating understanding}
+The research question has a qualified answer. Structural communities and
+self-defined circles \emph{partially} agree: most circles (62\%) are
+recovered well beyond chance, yet overall agreement is modest (mean NMI
+$0.08$--$0.50$ across egos) and sensitive to Louvain's random seed. Three
+findings explain the gap, and one widely assumed explanation does not
+survive testing.
+
+First, the disagreement is not mainly a granularity problem. Users list
+far more circles than Louvain finds, but forcing finer partitions makes
+agreement worse for most egos. Circles overlap and nest --- umbrella
+groups with sub-groups inside them --- and no single partition can
+represent that, which limits any partition-based method regardless of
+tuning.
+
+Second, the profile features do little to explain where structure and
+circles diverge. Once circle size and baseline feature frequencies are
+accounted for, circles are only slightly more homogeneous than random
+groups of friends, and that homogeneity does not reliably predict whether a
+circle is structurally recoverable. The apparent negative relationship in
+the raw data was entirely a size effect --- a reminder that a max-based
+similarity statistic needs a size-matched null model before it is
+interpreted.
+
+Third, several striking global properties of the combined graph are
+consequences of how it was collected. The ego nodes create the extreme end
+of the degree tail, dominate every centrality ranking, and hold the
+separate ego-networks close together. The small-world signature itself,
+however, is robust: clustering stays $11\times$ above a degree-preserving
+random graph with $\sigma\approx8$.
+
+The practical implication is for applications such as friend suggestion
+or audience selection: structural communities are a reasonable starting
+point for the broad social groups people define, but they will miss the
+overlapping, nested sub-groups, and adding profile features is unlikely to
+fix that on its own --- a conclusion consistent with McAuley and Leskovec's
+choice of a model that allows overlapping circles~\cite{mcauley2012}.
+
+\section{Limitations}
+Ground truth is partial and overlapping. Evaluation is restricted to
+labeled nodes and uses overlapping NMI rather than a partition metric, but
+coverage is uneven (18\% of friends in ego 3437). Only 10 egos are
+available, so cross-ego patterns (e.g.\ circle nesting vs.\ match quality)
+are suggestive, not tested. The 146-circle analysis is better powered but
+not fully independent, since circles from one ego share a graph and ego
+1912 contributes 39 of them. Feature indices are anonymized independently
+per ego and are not comparable across egos, so all feature-based analysis
+is per-ego. Homogeneity is measured on the single most homogeneous
+category; a multivariate measure might capture shared attributes better.
+Finally, only Louvain was evaluated; an overlapping community-detection
+method would be the natural next comparison given the nesting observed in
+Section~\ref{sec:louvain}.
+
+\begin{thebibliography}{9}
+\bibitem{mcauley2012} J.~McAuley and J.~Leskovec, ``Learning to Discover
+Social Circles in Ego Networks,'' \emph{Advances in Neural Information
+Processing Systems 25} (NIPS 2012).
+\bibitem{brandes2001} U.~Brandes, ``A Faster Algorithm for Betweenness
+Centrality,'' \emph{Journal of Mathematical Sociology}, 25(2):163--177,
+2001.
+\bibitem{humphries2008} M.~D.~Humphries and K.~Gurney, ``Network
+`Small-World-Ness': A Quantitative Method for Determining Canonical Network
+Equivalence,'' \emph{PLoS ONE}, 3(4):e0002002, 2008.
+\end{thebibliography}
+
+\end{document}

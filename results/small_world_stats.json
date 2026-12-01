@@ -1,0 +1,74 @@
+{
+  "combined": {
+    "label": "ego-Facebook (combined, with egos)",
+    "n": 4039,
+    "m": 88234,
+    "clustering": 0.6055467186200862,
+    "transitivity": 0.5191742775433075,
+    "diameter": 8,
+    "avg_path_length": 3.6925068496963913,
+    "note": "single connected component",
+    "seconds": 30.4
+  },
+  "ego_removed": {
+    "label": "ego-Facebook (10 egos removed)",
+    "n": 4029,
+    "m": 84070,
+    "clustering": 0.5335081246324929,
+    "transitivity": 0.5926559618398778,
+    "diameter": 17,
+    "avg_path_length": 5.342428217222351,
+    "note": "restricted to largest component (3732/4029 nodes)",
+    "seconds": 26.9
+  },
+  "er_baseline": {
+    "label": "Erdos-Renyi (analytical, matched n & <k>)",
+    "n": 4039,
+    "avg_degree": 43.69101262688784,
+    "clustering": 0.010817284631564209,
+    "avg_path_length": 2.198421846915431
+  },
+  "config_model_baseline": {
+    "label": "Configuration model (empirical, real degree sequence, mean of 3 seeds)",
+    "n": 4039,
+    "m": 85639.0,
+    "clustering": 0.054185529806680975,
+    "transitivity": 0.051204140792021104,
+    "avg_path_length": 2.6260435493904715,
+    "diameter_max": 6,
+    "runs": [
+      {
+        "seed": 0,
+        "m": 85613,
+        "clustering": 0.05516080155750499,
+        "transitivity": 0.05164889481095444,
+        "largest_component": 4039,
+        "diameter": 6,
+        "avg_path_length": 2.62752158529621
+      },
+      {
+        "seed": 1,
+        "m": 85631,
+        "clustering": 0.05378322266303561,
+        "transitivity": 0.05093852413391805,
+        "largest_component": 4039,
+        "diameter": 6,
+        "avg_path_length": 2.625125065284109
+      },
+      {
+        "seed": 2,
+        "m": 85673,
+        "clustering": 0.05361256519950233,
+        "transitivity": 0.05102500343119081,
+        "largest_component": 4039,
+        "diameter": 6,
+        "avg_path_length": 2.6254839975910946
+      }
+    ]
+  },
+  "sigma": {
+    "vs_erdos_renyi": 33.32875719153612,
+    "vs_configuration_model": 7.947763682248337,
+    "note": "average local clustering; sigma > 1 indicates small-world structure"
+  }
+}

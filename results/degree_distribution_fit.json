@@ -1,0 +1,16 @@
+{
+  "real_with_egos": {
+    "alpha": 2.510263154767209,
+    "xmin": 47.0,
+    "loglikelihood_ratio_vs_lognormal": -7.916931478430061,
+    "p_value_vs_lognormal": 2.434438193079848e-15
+  },
+  "real_without_egos": {
+    "alpha": 2.5114291777940108,
+    "xmin": 46.0,
+    "loglikelihood_ratio_vs_lognormal": -10.023733912244616,
+    "p_value_vs_lognormal": 1.1988621723538538e-23
+  },
+  "max_degree_with_egos": 1045,
+  "max_degree_without_egos": 293
+}

@@ -1,0 +1,558 @@
+{
+  "degree_top20": [
+    {
+      "node": 107,
+      "score": 1045,
+      "is_ego": true
+    },
+    {
+      "node": 1684,
+      "score": 792,
+      "is_ego": true
+    },
+    {
+      "node": 1912,
+      "score": 755,
+      "is_ego": true
+    },
+    {
+      "node": 3437,
+      "score": 547,
+      "is_ego": true
+    },
+    {
+      "node": 0,
+      "score": 347,
+      "is_ego": true
+    },
+    {
+      "node": 2543,
+      "score": 294,
+      "is_ego": false
+    },
+    {
+      "node": 2347,
+      "score": 291,
+      "is_ego": false
+    },
+    {
+      "node": 1888,
+      "score": 254,
+      "is_ego": false
+    },
+    {
+      "node": 1800,
+      "score": 245,
+      "is_ego": false
+    },
+    {
+      "node": 1663,
+      "score": 235,
+      "is_ego": false
+    },
+    {
+      "node": 1352,
+      "score": 234,
+      "is_ego": false
+    },
+    {
+      "node": 2266,
+      "score": 234,
+      "is_ego": false
+    },
+    {
+      "node": 483,
+      "score": 231,
+      "is_ego": false
+    },
+    {
+      "node": 348,
+      "score": 229,
+      "is_ego": true
+    },
+    {
+      "node": 1730,
+      "score": 226,
+      "is_ego": false
+    },
+    {
+      "node": 1985,
+      "score": 224,
+      "is_ego": false
+    },
+    {
+      "node": 1941,
+      "score": 223,
+      "is_ego": false
+    },
+    {
+      "node": 2233,
+      "score": 222,
+      "is_ego": false
+    },
+    {
+      "node": 2142,
+      "score": 221,
+      "is_ego": false
+    },
+    {
+      "node": 1431,
+      "score": 220,
+      "is_ego": false
+    }
+  ],
+  "betweenness_top20": [
+    {
+      "node": 107,
+      "score": 3916560.144440749,
+      "is_ego": true
+    },
+    {
+      "node": 1684,
+      "score": 2753286.686908284,
+      "is_ego": true
+    },
+    {
+      "node": 3437,
+      "score": 1924506.1515714952,
+      "is_ego": true
+    },
+    {
+      "node": 1912,
+      "score": 1868918.212256787,
+      "is_ego": true
+    },
+    {
+      "node": 1085,
+      "score": 1214577.7583604807,
+      "is_ego": false
+    },
+    {
+      "node": 0,
+      "score": 1192496.1130793944,
+      "is_ego": true
+    },
+    {
+      "node": 698,
+      "score": 940024.2464822,
+      "is_ego": true
+    },
+    {
+      "node": 567,
+      "score": 784996.9055941283,
+      "is_ego": false
+    },
+    {
+      "node": 58,
+      "score": 687594.983374667,
+      "is_ego": false
+    },
+    {
+      "node": 428,
+      "score": 524164.06777575763,
+      "is_ego": false
+    },
+    {
+      "node": 563,
+      "score": 511702.99655074027,
+      "is_ego": false
+    },
+    {
+      "node": 860,
+      "score": 471321.7926104605,
+      "is_ego": false
+    },
+    {
+      "node": 414,
+      "score": 388245.47598074516,
+      "is_ego": true
+    },
+    {
+      "node": 1577,
+      "score": 324273.314637004,
+      "is_ego": false
+    },
+    {
+      "node": 348,
+      "score": 309711.2071320197,
+      "is_ego": true
+    },
+    {
+      "node": 1718,
+      "score": 304370.64806347864,
+      "is_ego": false
+    },
+    {
+      "node": 686,
+      "score": 242254.3662518062,
+      "is_ego": true
+    },
+    {
+      "node": 594,
+      "score": 234766.31368096912,
+      "is_ego": false
+    },
+    {
+      "node": 136,
+      "score": 219012.3221302247,
+      "is_ego": false
+    },
+    {
+      "node": 3980,
+      "score": 202300.72261904736,
+      "is_ego": true
+    }
+  ],
+  "pagerank_top20": [
+    {
+      "node": 3437,
+      "score": 203.95782795279044,
+      "is_ego": true
+    },
+    {
+      "node": 107,
+      "score": 185.48100091872485,
+      "is_ego": true
+    },
+    {
+      "node": 1684,
+      "score": 169.86657487763404,
+      "is_ego": true
+    },
+    {
+      "node": 0,
+      "score": 167.61028210845555,
+      "is_ego": true
+    },
+    {
+      "node": 1912,
+      "score": 102.76697965727865,
+      "is_ego": true
+    },
+    {
+      "node": 348,
+      "score": 62.398950127535116,
+      "is_ego": true
+    },
+    {
+      "node": 686,
+      "score": 59.69081436332342,
+      "is_ego": true
+    },
+    {
+      "node": 3980,
+      "score": 58.068733020745135,
+      "is_ego": true
+    },
+    {
+      "node": 414,
+      "score": 47.991096643770106,
+      "is_ego": true
+    },
+    {
+      "node": 483,
+      "score": 34.847617194414276,
+      "is_ego": false
+    },
+    {
+      "node": 698,
+      "score": 34.78773683018385,
+      "is_ego": true
+    },
+    {
+      "node": 3830,
+      "score": 31.95361511794974,
+      "is_ego": false
+    },
+    {
+      "node": 376,
+      "score": 24.139209905467368,
+      "is_ego": false
+    },
+    {
+      "node": 2047,
+      "score": 22.36235374235422,
+      "is_ego": false
+    },
+    {
+      "node": 56,
+      "score": 21.811755368830635,
+      "is_ego": false
+    },
+    {
+      "node": 25,
+      "score": 21.647811904622337,
+      "is_ego": false
+    },
+    {
+      "node": 828,
+      "score": 21.39167425624235,
+      "is_ego": false
+    },
+    {
+      "node": 322,
+      "score": 21.30195611693351,
+      "is_ego": false
+    },
+    {
+      "node": 475,
+      "score": 21.025622315076326,
+      "is_ego": false
+    },
+    {
+      "node": 67,
+      "score": 20.957505489914105,
+      "is_ego": false
+    }
+  ],
+  "degree_top20_non_ego": [
+    {
+      "node": 2543,
+      "score": 294
+    },
+    {
+      "node": 2347,
+      "score": 291
+    },
+    {
+      "node": 1888,
+      "score": 254
+    },
+    {
+      "node": 1800,
+      "score": 245
+    },
+    {
+      "node": 1663,
+      "score": 235
+    },
+    {
+      "node": 1352,
+      "score": 234
+    },
+    {
+      "node": 2266,
+      "score": 234
+    },
+    {
+      "node": 483,
+      "score": 231
+    },
+    {
+      "node": 1730,
+      "score": 226
+    },
+    {
+      "node": 1985,
+      "score": 224
+    },
+    {
+      "node": 1941,
+      "score": 223
+    },
+    {
+      "node": 2233,
+      "score": 222
+    },
+    {
+      "node": 2142,
+      "score": 221
+    },
+    {
+      "node": 1431,
+      "score": 220
+    },
+    {
+      "node": 1199,
+      "score": 217
+    },
+    {
+      "node": 1584,
+      "score": 211
+    },
+    {
+      "node": 2206,
+      "score": 210
+    },
+    {
+      "node": 1768,
+      "score": 209
+    },
+    {
+      "node": 2229,
+      "score": 207
+    },
+    {
+      "node": 2410,
+      "score": 207
+    }
+  ],
+  "betweenness_top20_non_ego": [
+    {
+      "node": 1085,
+      "score": 1214577.7583604807
+    },
+    {
+      "node": 567,
+      "score": 784996.9055941283
+    },
+    {
+      "node": 58,
+      "score": 687594.983374667
+    },
+    {
+      "node": 428,
+      "score": 524164.06777575763
+    },
+    {
+      "node": 563,
+      "score": 511702.99655074027
+    },
+    {
+      "node": 860,
+      "score": 471321.7926104605
+    },
+    {
+      "node": 1577,
+      "score": 324273.314637004
+    },
+    {
+      "node": 1718,
+      "score": 304370.64806347864
+    },
+    {
+      "node": 594,
+      "score": 234766.31368096912
+    },
+    {
+      "node": 136,
+      "score": 219012.3221302247
+    },
+    {
+      "node": 1465,
+      "score": 200277.7612346515
+    },
+    {
+      "node": 171,
+      "score": 126274.01092174592
+    },
+    {
+      "node": 862,
+      "score": 95752.64747294183
+    },
+    {
+      "node": 483,
+      "score": 84019.61401561766
+    },
+    {
+      "node": 2543,
+      "score": 61983.05331017425
+    },
+    {
+      "node": 3830,
+      "score": 52465.597580245485
+    },
+    {
+      "node": 376,
+      "score": 50498.87390155108
+    },
+    {
+      "node": 1666,
+      "score": 50328.69521948559
+    },
+    {
+      "node": 1420,
+      "score": 49365.38493924604
+    },
+    {
+      "node": 1534,
+      "score": 48484.26951135732
+    }
+  ],
+  "pagerank_top20_non_ego": [
+    {
+      "node": 483,
+      "score": 34.847617194414276
+    },
+    {
+      "node": 3830,
+      "score": 31.95361511794974
+    },
+    {
+      "node": 376,
+      "score": 24.139209905467368
+    },
+    {
+      "node": 2047,
+      "score": 22.36235374235422
+    },
+    {
+      "node": 56,
+      "score": 21.811755368830635
+    },
+    {
+      "node": 25,
+      "score": 21.647811904622337
+    },
+    {
+      "node": 828,
+      "score": 21.39167425624235
+    },
+    {
+      "node": 322,
+      "score": 21.30195611693351
+    },
+    {
+      "node": 475,
+      "score": 21.025622315076326
+    },
+    {
+      "node": 67,
+      "score": 20.957505489914105
+    },
+    {
+      "node": 428,
+      "score": 20.867857183564723
+    },
+    {
+      "node": 3596,
+      "score": 20.865384229374822
+    },
+    {
+      "node": 713,
+      "score": 20.26310079243125
+    },
+    {
+      "node": 271,
+      "score": 20.241522526182003
+    },
+    {
+      "node": 3545,
+      "score": 19.821598754439503
+    },
+    {
+      "node": 3938,
+      "score": 19.794533224869255
+    },
+    {
+      "node": 119,
+      "score": 19.745639785467034
+    },
+    {
+      "node": 563,
+      "score": 19.74130389148616
+    },
+    {
+      "node": 2313,
+      "score": 19.656089262650152
+    },
+    {
+      "node": 1888,
+      "score": 19.621616422708914
+    }
+  ],
+  "degree_pagerank_correlation": 0.6792754518592955,
+  "degree_pagerank_spearman": 0.8459263288150075,
+  "degree_pagerank_correlation_non_ego": 0.6903856782256022,
+  "degree_pagerank_spearman_non_ego": 0.8450539160942899
+}

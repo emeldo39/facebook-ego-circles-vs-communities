@@ -1,0 +1,1800 @@
+{
+  "0": {
+    "ego_id": 0,
+    "n_nodes": 348,
+    "n_circles": 24,
+    "n_circles_min3": 15,
+    "n_labeled_nodes": 286,
+    "labeled_fraction": 0.8242074927953891,
+    "seed": 42,
+    "n_detected_communities": 8,
+    "avg_best_jaccard_all": 0.11724212556686321,
+    "avg_best_jaccard_min3": 0.17853390296459432,
+    "overlapping_nmi": 0.0853779604439413,
+    "stability": {
+      "n_seeds": 20,
+      "nmi_mean": 0.08036400931402865,
+      "nmi_sd": 0.015192151345879723,
+      "nmi_min": 0.04482396655499832,
+      "nmi_max": 0.09989207754285467,
+      "jaccard_min3_mean": 0.1679631163908181,
+      "jaccard_min3_sd": 0.017521301328439185,
+      "n_communities_min": 6,
+      "n_communities_max": 10
+    },
+    "resolution_sweep": [
+      {
+        "resolution": 0.5,
+        "n_detected_communities": 6,
+        "overlapping_nmi": 0.11738053492954903,
+        "avg_best_jaccard_min3": 0.18013788815326778
+      },
+      {
+        "resolution": 1.0,
+        "n_detected_communities": 7,
+        "overlapping_nmi": 0.09163017691730924,
+        "avg_best_jaccard_min3": 0.19030301240749017
+      },
+      {
+        "resolution": 1.5,
+        "n_detected_communities": 13,
+        "overlapping_nmi": 0.06518358659253887,
+        "avg_best_jaccard_min3": 0.19805150772072955
+      },
+      {
+        "resolution": 2.0,
+        "n_detected_communities": 18,
+        "overlapping_nmi": 0.0593587483569743,
+        "avg_best_jaccard_min3": 0.19517993134454403
+      },
+      {
+        "resolution": 3.0,
+        "n_detected_communities": 29,
+        "overlapping_nmi": 0.07011524552919901,
+        "avg_best_jaccard_min3": 0.20730371680836077
+      },
+      {
+        "resolution": 5.0,
+        "n_detected_communities": 53,
+        "overlapping_nmi": 0.07297557470199267,
+        "avg_best_jaccard_min3": 0.21573917109307308
+      }
+    ],
+    "jaccard_matches": [
+      {
+        "circle": "circle0",
+        "circle_size": 20,
+        "best_match_community": 1,
+        "jaccard": 0.1348314606741573
+      },
+      {
+        "circle": "circle1",
+        "circle_size": 1,
+        "best_match_community": 1,
+        "jaccard": 0.012345679012345678
+      },
+      {
+        "circle": "circle2",
+        "circle_size": 9,
+        "best_match_community": 2,
+        "jaccard": 0.08333333333333333
+      },
+      {
+        "circle": "circle3",
+        "circle_size": 3,
+        "best_match_community": 1,
+        "jaccard": 0.037037037037037035
+      },
+      {
+        "circle": "circle4",
+        "circle_size": 17,
+        "best_match_community": 0,
+        "jaccard": 0.14705882352941177
+      },
+      {
+        "circle": "circle5",
+        "circle_size": 1,
+        "best_match_community": 1,
+        "jaccard": 0.012345679012345678
+      },
+      {
+        "circle": "circle6",
+        "circle_size": 20,
+        "best_match_community": 2,
+        "jaccard": 0.42857142857142855
+      },
+      {
+        "circle": "circle7",
+        "circle_size": 2,
+        "best_match_community": 1,
+        "jaccard": 0.024691358024691357
+      },
+      {
+        "circle": "circle8",
+        "circle_size": 1,
+        "best_match_community": 1,
+        "jaccard": 0.012345679012345678
+      },
+      {
+        "circle": "circle9",
+        "circle_size": 10,
+        "best_match_community": 4,
+        "jaccard": 0.1
+      },
+      {
+        "circle": "circle10",
+        "circle_size": 4,
+        "best_match_community": 2,
+        "jaccard": 0.0625
+      },
+      {
+        "circle": "circle11",
+        "circle_size": 30,
+        "best_match_community": 0,
+        "jaccard": 0.18181818181818182
+      },
+      {
+        "circle": "circle12",
+        "circle_size": 1,
+        "best_match_community": 1,
+        "jaccard": 0.012345679012345678
+      },
+      {
+        "circle": "circle13",
+        "circle_size": 5,
+        "best_match_community": 1,
+        "jaccard": 0.06172839506172839
+      },
+      {
+        "circle": "circle14",
+        "circle_size": 2,
+        "best_match_community": 1,
+        "jaccard": 0.024691358024691357
+      },
+      {
+        "circle": "circle15",
+        "circle_size": 133,
+        "best_match_community": 0,
+        "jaccard": 0.39520958083832336
+      },
+      {
+        "circle": "circle16",
+        "circle_size": 32,
+        "best_match_community": 4,
+        "jaccard": 0.375
+      },
+      {
+        "circle": "circle17",
+        "circle_size": 9,
+        "best_match_community": 1,
+        "jaccard": 0.058823529411764705
+      },
+      {
+        "circle": "circle18",
+        "circle_size": 1,
+        "best_match_community": 1,
+        "jaccard": 0.012345679012345678
+      },
+      {
+        "circle": "circle19",
+        "circle_size": 13,
+        "best_match_community": 2,
+        "jaccard": 0.3870967741935484
+      },
+      {
+        "circle": "circle20",
+        "circle_size": 6,
+        "best_match_community": 2,
+        "jaccard": 0.125
+      },
+      {
+        "circle": "circle21",
+        "circle_size": 1,
+        "best_match_community": 1,
+        "jaccard": 0.012345679012345678
+      },
+      {
+        "circle": "circle22",
+        "circle_size": 1,
+        "best_match_community": 1,
+        "jaccard": 0.012345679012345678
+      },
+      {
+        "circle": "circle23",
+        "circle_size": 3,
+        "best_match_community": 2,
+        "jaccard": 0.1
+      }
+    ]
+  },
+  "107": {
+    "ego_id": 107,
+    "n_nodes": 1046,
+    "n_circles": 9,
+    "n_circles_min3": 9,
+    "n_labeled_nodes": 481,
+    "labeled_fraction": 0.4602870813397129,
+    "seed": 42,
+    "n_detected_communities": 6,
+    "avg_best_jaccard_all": 0.4377971023201712,
+    "avg_best_jaccard_min3": 0.4377971023201712,
+    "overlapping_nmi": 0.41832893983446917,
+    "stability": {
+      "n_seeds": 20,
+      "nmi_mean": 0.40757685052551984,
+      "nmi_sd": 0.022049984927726272,
+      "nmi_min": 0.3475414257472076,
+      "nmi_max": 0.4246341441375012,
+      "jaccard_min3_mean": 0.44360400286471463,
+      "jaccard_min3_sd": 0.02466602373824183,
+      "n_communities_min": 5,
+      "n_communities_max": 6
+    },
+    "resolution_sweep": [
+      {
+        "resolution": 0.5,
+        "n_detected_communities": 5,
+        "overlapping_nmi": 0.38454361474444665,
+        "avg_best_jaccard_min3": 0.4039803298420795
+      },
+      {
+        "resolution": 1.0,
+        "n_detected_communities": 6,
+        "overlapping_nmi": 0.4191087944561708,
+        "avg_best_jaccard_min3": 0.4550724948502163
+      },
+      {
+        "resolution": 1.5,
+        "n_detected_communities": 9,
+        "overlapping_nmi": 0.28792217424746114,
+        "avg_best_jaccard_min3": 0.3845915016210444
+      },
+      {
+        "resolution": 2.0,
+        "n_detected_communities": 16,
+        "overlapping_nmi": 0.22417176671422823,
+        "avg_best_jaccard_min3": 0.36115931129126255
+      },
+      {
+        "resolution": 3.0,
+        "n_detected_communities": 50,
+        "overlapping_nmi": 0.23938305969631657,
+        "avg_best_jaccard_min3": 0.4317544954291097
+      },
+      {
+        "resolution": 5.0,
+        "n_detected_communities": 116,
+        "overlapping_nmi": 0.2597842871285372,
+        "avg_best_jaccard_min3": 0.4514339045639763
+      }
+    ],
+    "jaccard_matches": [
+      {
+        "circle": "circle0",
+        "circle_size": 10,
+        "best_match_community": 1,
+        "jaccard": 0.08403361344537816
+      },
+      {
+        "circle": "circle1",
+        "circle_size": 16,
+        "best_match_community": 1,
+        "jaccard": 0.08870967741935484
+      },
+      {
+        "circle": "circle2",
+        "circle_size": 19,
+        "best_match_community": 3,
+        "jaccard": 0.3939393939393939
+      },
+      {
+        "circle": "circle3",
+        "circle_size": 39,
+        "best_match_community": 4,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "circle": "circle4",
+        "circle_size": 10,
+        "best_match_community": 1,
+        "jaccard": 0.075
+      },
+      {
+        "circle": "circle5",
+        "circle_size": 37,
+        "best_match_community": 2,
+        "jaccard": 0.8421052631578947
+      },
+      {
+        "circle": "circle6",
+        "circle_size": 308,
+        "best_match_community": 0,
+        "jaccard": 0.6932907348242812
+      },
+      {
+        "circle": "circle7",
+        "circle_size": 27,
+        "best_match_community": 3,
+        "jaccard": 0.125
+      },
+      {
+        "circle": "circle8",
+        "circle_size": 35,
+        "best_match_community": 5,
+        "jaccard": 0.9714285714285714
+      }
+    ]
+  },
+  "348": {
+    "ego_id": 348,
+    "n_nodes": 228,
+    "n_circles": 14,
+    "n_circles_min3": 14,
+    "n_labeled_nodes": 220,
+    "labeled_fraction": 0.9691629955947136,
+    "seed": 42,
+    "n_detected_communities": 5,
+    "avg_best_jaccard_all": 0.28133793098660476,
+    "avg_best_jaccard_min3": 0.28133793098660476,
+    "overlapping_nmi": 0.2538390640975199,
+    "stability": {
+      "n_seeds": 20,
+      "nmi_mean": 0.26764073496185264,
+      "nmi_sd": 0.06279974791720747,
+      "nmi_min": 0.1803766860761562,
+      "nmi_max": 0.3983290857001608,
+      "jaccard_min3_mean": 0.29091185979607126,
+      "jaccard_min3_sd": 0.0581562115336983,
+      "n_communities_min": 4,
+      "n_communities_max": 7
+    },
+    "resolution_sweep": [
+      {
+        "resolution": 0.5,
+        "n_detected_communities": 5,
+        "overlapping_nmi": 0.3960119281858083,
+        "avg_best_jaccard_min3": 0.34819733440451517
+      },
+      {
+        "resolution": 1.0,
+        "n_detected_communities": 5,
+        "overlapping_nmi": 0.26510095665669464,
+        "avg_best_jaccard_min3": 0.26358055947187775
+      },
+      {
+        "resolution": 1.5,
+        "n_detected_communities": 12,
+        "overlapping_nmi": 0.3383332209243767,
+        "avg_best_jaccard_min3": 0.3830945410590839
+      },
+      {
+        "resolution": 2.0,
+        "n_detected_communities": 21,
+        "overlapping_nmi": 0.31644802395848926,
+        "avg_best_jaccard_min3": 0.4210858891765783
+      },
+      {
+        "resolution": 3.0,
+        "n_detected_communities": 43,
+        "overlapping_nmi": 0.2833042077008522,
+        "avg_best_jaccard_min3": 0.43185891449974806
+      },
+      {
+        "resolution": 5.0,
+        "n_detected_communities": 73,
+        "overlapping_nmi": 0.23882234121070312,
+        "avg_best_jaccard_min3": 0.413653577254404
+      }
+    ],
+    "jaccard_matches": [
+      {
+        "circle": "circle0",
+        "circle_size": 20,
+        "best_match_community": 0,
+        "jaccard": 0.11428571428571428
+      },
+      {
+        "circle": "circle1",
+        "circle_size": 201,
+        "best_match_community": 0,
+        "jaccard": 0.2885572139303483
+      },
+      {
+        "circle": "circle2",
+        "circle_size": 25,
+        "best_match_community": 0,
+        "jaccard": 0.43103448275862066
+      },
+      {
+        "circle": "circle3",
+        "circle_size": 5,
+        "best_match_community": 3,
+        "jaccard": 0.13513513513513514
+      },
+      {
+        "circle": "circle4",
+        "circle_size": 9,
+        "best_match_community": 3,
+        "jaccard": 0.12195121951219512
+      },
+      {
+        "circle": "circle5",
+        "circle_size": 21,
+        "best_match_community": 4,
+        "jaccard": 0.9090909090909091
+      },
+      {
+        "circle": "circle6",
+        "circle_size": 12,
+        "best_match_community": 3,
+        "jaccard": 0.32432432432432434
+      },
+      {
+        "circle": "circle7",
+        "circle_size": 18,
+        "best_match_community": 1,
+        "jaccard": 0.14516129032258066
+      },
+      {
+        "circle": "circle8",
+        "circle_size": 41,
+        "best_match_community": 1,
+        "jaccard": 0.189873417721519
+      },
+      {
+        "circle": "circle9",
+        "circle_size": 13,
+        "best_match_community": 2,
+        "jaccard": 0.18518518518518517
+      },
+      {
+        "circle": "circle10",
+        "circle_size": 4,
+        "best_match_community": 3,
+        "jaccard": 0.10810810810810811
+      },
+      {
+        "circle": "circle11",
+        "circle_size": 117,
+        "best_match_community": 0,
+        "jaccard": 0.4583333333333333
+      },
+      {
+        "circle": "circle12",
+        "circle_size": 9,
+        "best_match_community": 2,
+        "jaccard": 0.09090909090909091
+      },
+      {
+        "circle": "circle13",
+        "circle_size": 72,
+        "best_match_community": 1,
+        "jaccard": 0.4367816091954023
+      }
+    ]
+  },
+  "414": {
+    "ego_id": 414,
+    "n_nodes": 160,
+    "n_circles": 7,
+    "n_circles_min3": 7,
+    "n_labeled_nodes": 139,
+    "labeled_fraction": 0.8742138364779874,
+    "seed": 42,
+    "n_detected_communities": 5,
+    "avg_best_jaccard_all": 0.48537386445809283,
+    "avg_best_jaccard_min3": 0.48537386445809283,
+    "overlapping_nmi": 0.45960226199307097,
+    "stability": {
+      "n_seeds": 20,
+      "nmi_mean": 0.4955381799993814,
+      "nmi_sd": 0.03808790632979248,
+      "nmi_min": 0.45960226199307097,
+      "nmi_max": 0.6150414804984956,
+      "jaccard_min3_mean": 0.4893643949923673,
+      "jaccard_min3_sd": 0.011566991201294745,
+      "n_communities_min": 4,
+      "n_communities_max": 5
+    },
+    "resolution_sweep": [
+      {
+        "resolution": 0.5,
+        "n_detected_communities": 3,
+        "overlapping_nmi": 0.6041696789665796,
+        "avg_best_jaccard_min3": 0.4683675918216048
+      },
+      {
+        "resolution": 1.0,
+        "n_detected_communities": 5,
+        "overlapping_nmi": 0.45960226199307097,
+        "avg_best_jaccard_min3": 0.48537386445809283
+      },
+      {
+        "resolution": 1.5,
+        "n_detected_communities": 5,
+        "overlapping_nmi": 0.4996536184147209,
+        "avg_best_jaccard_min3": 0.49460381352523775
+      },
+      {
+        "resolution": 2.0,
+        "n_detected_communities": 12,
+        "overlapping_nmi": 0.3623094879505394,
+        "avg_best_jaccard_min3": 0.44510680860365925
+      },
+      {
+        "resolution": 3.0,
+        "n_detected_communities": 27,
+        "overlapping_nmi": 0.27113910933121077,
+        "avg_best_jaccard_min3": 0.4216172615446663
+      },
+      {
+        "resolution": 5.0,
+        "n_detected_communities": 52,
+        "overlapping_nmi": 0.197431209633127,
+        "avg_best_jaccard_min3": 0.3711044702424013
+      }
+    ],
+    "jaccard_matches": [
+      {
+        "circle": "circle0",
+        "circle_size": 8,
+        "best_match_community": 1,
+        "jaccard": 0.14814814814814814
+      },
+      {
+        "circle": "circle1",
+        "circle_size": 57,
+        "best_match_community": 1,
+        "jaccard": 0.9137931034482759
+      },
+      {
+        "circle": "circle2",
+        "circle_size": 13,
+        "best_match_community": 3,
+        "jaccard": 0.23076923076923078
+      },
+      {
+        "circle": "circle3",
+        "circle_size": 7,
+        "best_match_community": 0,
+        "jaccard": 0.12727272727272726
+      },
+      {
+        "circle": "circle4",
+        "circle_size": 26,
+        "best_match_community": 2,
+        "jaccard": 0.9615384615384616
+      },
+      {
+        "circle": "circle5",
+        "circle_size": 9,
+        "best_match_community": 0,
+        "jaccard": 0.16363636363636364
+      },
+      {
+        "circle": "circle6",
+        "circle_size": 58,
+        "best_match_community": 0,
+        "jaccard": 0.8524590163934426
+      }
+    ]
+  },
+  "686": {
+    "ego_id": 686,
+    "n_nodes": 171,
+    "n_circles": 14,
+    "n_circles_min3": 14,
+    "n_labeled_nodes": 170,
+    "labeled_fraction": 1.0,
+    "seed": 42,
+    "n_detected_communities": 4,
+    "avg_best_jaccard_all": 0.24831780952181337,
+    "avg_best_jaccard_min3": 0.24831780952181337,
+    "overlapping_nmi": 0.134527171622713,
+    "stability": {
+      "n_seeds": 20,
+      "nmi_mean": 0.13485769019928098,
+      "nmi_sd": 0.007756798674592311,
+      "nmi_min": 0.1188063684047107,
+      "nmi_max": 0.14965479659134617,
+      "jaccard_min3_mean": 0.2698001290798813,
+      "jaccard_min3_sd": 0.009491565393534797,
+      "n_communities_min": 4,
+      "n_communities_max": 5
+    },
+    "resolution_sweep": [
+      {
+        "resolution": 0.5,
+        "n_detected_communities": 3,
+        "overlapping_nmi": 0.38247454035250783,
+        "avg_best_jaccard_min3": 0.3610219486370504
+      },
+      {
+        "resolution": 1.0,
+        "n_detected_communities": 4,
+        "overlapping_nmi": 0.1380866203033837,
+        "avg_best_jaccard_min3": 0.26243476416600064
+      },
+      {
+        "resolution": 1.5,
+        "n_detected_communities": 9,
+        "overlapping_nmi": 0.13463692616913714,
+        "avg_best_jaccard_min3": 0.28678546241089886
+      },
+      {
+        "resolution": 2.0,
+        "n_detected_communities": 14,
+        "overlapping_nmi": 0.11758760652898526,
+        "avg_best_jaccard_min3": 0.2749714029700247
+      },
+      {
+        "resolution": 3.0,
+        "n_detected_communities": 26,
+        "overlapping_nmi": 0.15327684998195024,
+        "avg_best_jaccard_min3": 0.2920702610450855
+      },
+      {
+        "resolution": 5.0,
+        "n_detected_communities": 53,
+        "overlapping_nmi": 0.16162911392214774,
+        "avg_best_jaccard_min3": 0.3105538771086192
+      }
+    ],
+    "jaccard_matches": [
+      {
+        "circle": "circle0",
+        "circle_size": 72,
+        "best_match_community": 2,
+        "jaccard": 0.379746835443038
+      },
+      {
+        "circle": "circle1",
+        "circle_size": 21,
+        "best_match_community": 0,
+        "jaccard": 0.32075471698113206
+      },
+      {
+        "circle": "circle2",
+        "circle_size": 31,
+        "best_match_community": 0,
+        "jaccard": 0.45454545454545453
+      },
+      {
+        "circle": "circle3",
+        "circle_size": 13,
+        "best_match_community": 2,
+        "jaccard": 0.13636363636363635
+      },
+      {
+        "circle": "circle4",
+        "circle_size": 84,
+        "best_match_community": 1,
+        "jaccard": 0.30097087378640774
+      },
+      {
+        "circle": "circle5",
+        "circle_size": 5,
+        "best_match_community": 2,
+        "jaccard": 0.05
+      },
+      {
+        "circle": "circle6",
+        "circle_size": 17,
+        "best_match_community": 2,
+        "jaccard": 0.125
+      },
+      {
+        "circle": "circle7",
+        "circle_size": 10,
+        "best_match_community": 0,
+        "jaccard": 0.1346153846153846
+      },
+      {
+        "circle": "circle8",
+        "circle_size": 27,
+        "best_match_community": 3,
+        "jaccard": 0.17307692307692307
+      },
+      {
+        "circle": "circle9",
+        "circle_size": 101,
+        "best_match_community": 0,
+        "jaccard": 0.3274336283185841
+      },
+      {
+        "circle": "circle10",
+        "circle_size": 4,
+        "best_match_community": 0,
+        "jaccard": 0.08163265306122448
+      },
+      {
+        "circle": "circle11",
+        "circle_size": 14,
+        "best_match_community": 0,
+        "jaccard": 0.23529411764705882
+      },
+      {
+        "circle": "circle12",
+        "circle_size": 37,
+        "best_match_community": 3,
+        "jaccard": 0.5106382978723404
+      },
+      {
+        "circle": "circle13",
+        "circle_size": 49,
+        "best_match_community": 2,
+        "jaccard": 0.2463768115942029
+      }
+    ]
+  },
+  "698": {
+    "ego_id": 698,
+    "n_nodes": 67,
+    "n_circles": 13,
+    "n_circles_min3": 8,
+    "n_labeled_nodes": 54,
+    "labeled_fraction": 0.8181818181818182,
+    "seed": 42,
+    "n_detected_communities": 5,
+    "avg_best_jaccard_all": 0.39272202255948385,
+    "avg_best_jaccard_min3": 0.5764345760233918,
+    "overlapping_nmi": 0.47354437654991366,
+    "stability": {
+      "n_seeds": 20,
+      "nmi_mean": 0.48027683457084014,
+      "nmi_sd": 0.016513073128923746,
+      "nmi_min": 0.47354437654991366,
+      "nmi_max": 0.5276480414816938,
+      "jaccard_min3_mean": 0.5856248192596877,
+      "jaccard_min3_sd": 0.027515685114432805,
+      "n_communities_min": 4,
+      "n_communities_max": 5
+    },
+    "resolution_sweep": [
+      {
+        "resolution": 0.5,
+        "n_detected_communities": 3,
+        "overlapping_nmi": 0.41053394720257097,
+        "avg_best_jaccard_min3": 0.4914258069828722
+      },
+      {
+        "resolution": 1.0,
+        "n_detected_communities": 5,
+        "overlapping_nmi": 0.47354437654991366,
+        "avg_best_jaccard_min3": 0.5764345760233918
+      },
+      {
+        "resolution": 1.5,
+        "n_detected_communities": 6,
+        "overlapping_nmi": 0.47639236444931854,
+        "avg_best_jaccard_min3": 0.6538340132090132
+      },
+      {
+        "resolution": 2.0,
+        "n_detected_communities": 8,
+        "overlapping_nmi": 0.46764794260671994,
+        "avg_best_jaccard_min3": 0.6081959298871064
+      },
+      {
+        "resolution": 3.0,
+        "n_detected_communities": 16,
+        "overlapping_nmi": 0.4985572564517544,
+        "avg_best_jaccard_min3": 0.5838489635364635
+      },
+      {
+        "resolution": 5.0,
+        "n_detected_communities": 24,
+        "overlapping_nmi": 0.441324545506099,
+        "avg_best_jaccard_min3": 0.5070897852147852
+      }
+    ],
+    "jaccard_matches": [
+      {
+        "circle": "circle0",
+        "circle_size": 13,
+        "best_match_community": 1,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "circle": "circle1",
+        "circle_size": 16,
+        "best_match_community": 2,
+        "jaccard": 0.6875
+      },
+      {
+        "circle": "circle2",
+        "circle_size": 13,
+        "best_match_community": 1,
+        "jaccard": 0.6666666666666666
+      },
+      {
+        "circle": "circle3",
+        "circle_size": 11,
+        "best_match_community": 2,
+        "jaccard": 0.8333333333333334
+      },
+      {
+        "circle": "circle4",
+        "circle_size": 2,
+        "best_match_community": 2,
+        "jaccard": 0.08333333333333333
+      },
+      {
+        "circle": "circle5",
+        "circle_size": 7,
+        "best_match_community": 0,
+        "jaccard": 0.3888888888888889
+      },
+      {
+        "circle": "circle6",
+        "circle_size": 3,
+        "best_match_community": 0,
+        "jaccard": 0.10526315789473684
+      },
+      {
+        "circle": "circle7",
+        "circle_size": 2,
+        "best_match_community": 2,
+        "jaccard": 0.18181818181818182
+      },
+      {
+        "circle": "circle8",
+        "circle_size": 8,
+        "best_match_community": 3,
+        "jaccard": 1.0
+      },
+      {
+        "circle": "circle9",
+        "circle_size": 1,
+        "best_match_community": 1,
+        "jaccard": 0.058823529411764705
+      },
+      {
+        "circle": "circle10",
+        "circle_size": 6,
+        "best_match_community": 0,
+        "jaccard": 0.2631578947368421
+      },
+      {
+        "circle": "circle11",
+        "circle_size": 1,
+        "best_match_community": 1,
+        "jaccard": 0.058823529411764705
+      },
+      {
+        "circle": "circle12",
+        "circle_size": 2,
+        "best_match_community": 0,
+        "jaccard": 0.1111111111111111
+      }
+    ]
+  },
+  "1684": {
+    "ego_id": 1684,
+    "n_nodes": 793,
+    "n_circles": 17,
+    "n_circles_min3": 16,
+    "n_labeled_nodes": 769,
+    "labeled_fraction": 0.9709595959595959,
+    "seed": 42,
+    "n_detected_communities": 6,
+    "avg_best_jaccard_all": 0.3237787127657875,
+    "avg_best_jaccard_min3": 0.3437346132553533,
+    "overlapping_nmi": 0.5058950375974809,
+    "stability": {
+      "n_seeds": 20,
+      "nmi_mean": 0.4714099999848877,
+      "nmi_sd": 0.03150141600711295,
+      "nmi_min": 0.4029196315796766,
+      "nmi_max": 0.5414823630291465,
+      "jaccard_min3_mean": 0.34175819437522137,
+      "jaccard_min3_sd": 0.024427506167410122,
+      "n_communities_min": 6,
+      "n_communities_max": 8
+    },
+    "resolution_sweep": [
+      {
+        "resolution": 0.5,
+        "n_detected_communities": 5,
+        "overlapping_nmi": 0.5051223730575258,
+        "avg_best_jaccard_min3": 0.279613737820048
+      },
+      {
+        "resolution": 1.0,
+        "n_detected_communities": 7,
+        "overlapping_nmi": 0.45606449508749014,
+        "avg_best_jaccard_min3": 0.33513958124434556
+      },
+      {
+        "resolution": 1.5,
+        "n_detected_communities": 8,
+        "overlapping_nmi": 0.2796213974887186,
+        "avg_best_jaccard_min3": 0.27199877224752417
+      },
+      {
+        "resolution": 2.0,
+        "n_detected_communities": 13,
+        "overlapping_nmi": 0.3233183302964917,
+        "avg_best_jaccard_min3": 0.3307145757708064
+      },
+      {
+        "resolution": 3.0,
+        "n_detected_communities": 19,
+        "overlapping_nmi": 0.3089633770437853,
+        "avg_best_jaccard_min3": 0.3582174241023954
+      },
+      {
+        "resolution": 5.0,
+        "n_detected_communities": 67,
+        "overlapping_nmi": 0.2104696884331334,
+        "avg_best_jaccard_min3": 0.42828965876877173
+      }
+    ],
+    "jaccard_matches": [
+      {
+        "circle": "circle0",
+        "circle_size": 70,
+        "best_match_community": 3,
+        "jaccard": 0.8974358974358975
+      },
+      {
+        "circle": "circle1",
+        "circle_size": 11,
+        "best_match_community": 0,
+        "jaccard": 0.03937007874015748
+      },
+      {
+        "circle": "circle2",
+        "circle_size": 153,
+        "best_match_community": 2,
+        "jaccard": 0.8370786516853933
+      },
+      {
+        "circle": "circle3",
+        "circle_size": 2,
+        "best_match_community": 1,
+        "jaccard": 0.004484304932735426
+      },
+      {
+        "circle": "circle4",
+        "circle_size": 29,
+        "best_match_community": 0,
+        "jaccard": 0.06818181818181818
+      },
+      {
+        "circle": "circle5",
+        "circle_size": 20,
+        "best_match_community": 0,
+        "jaccard": 0.07058823529411765
+      },
+      {
+        "circle": "circle6",
+        "circle_size": 12,
+        "best_match_community": 0,
+        "jaccard": 0.04743083003952569
+      },
+      {
+        "circle": "circle7",
+        "circle_size": 83,
+        "best_match_community": 0,
+        "jaccard": 0.28735632183908044
+      },
+      {
+        "circle": "circle8",
+        "circle_size": 98,
+        "best_match_community": 0,
+        "jaccard": 0.3
+      },
+      {
+        "circle": "circle9",
+        "circle_size": 21,
+        "best_match_community": 4,
+        "jaccard": 0.9130434782608695
+      },
+      {
+        "circle": "circle10",
+        "circle_size": 3,
+        "best_match_community": 1,
+        "jaccard": 0.008968609865470852
+      },
+      {
+        "circle": "circle11",
+        "circle_size": 18,
+        "best_match_community": 5,
+        "jaccard": 0.9473684210526315
+      },
+      {
+        "circle": "circle12",
+        "circle_size": 3,
+        "best_match_community": 0,
+        "jaccard": 0.011857707509881422
+      },
+      {
+        "circle": "circle13",
+        "circle_size": 9,
+        "best_match_community": 0,
+        "jaccard": 0.031496062992125984
+      },
+      {
+        "circle": "circle14",
+        "circle_size": 225,
+        "best_match_community": 1,
+        "jaccard": 0.9605263157894737
+      },
+      {
+        "circle": "circle15",
+        "circle_size": 10,
+        "best_match_community": 0,
+        "jaccard": 0.039525691699604744
+      },
+      {
+        "circle": "circle16",
+        "circle_size": 10,
+        "best_match_community": 0,
+        "jaccard": 0.039525691699604744
+      }
+    ]
+  },
+  "1912": {
+    "ego_id": 1912,
+    "n_nodes": 756,
+    "n_circles": 46,
+    "n_circles_min3": 39,
+    "n_labeled_nodes": 710,
+    "labeled_fraction": 0.9403973509933775,
+    "seed": 42,
+    "n_detected_communities": 4,
+    "avg_best_jaccard_all": 0.09462745538448465,
+    "avg_best_jaccard_min3": 0.11066603663144292,
+    "overlapping_nmi": 0.2976891240383963,
+    "stability": {
+      "n_seeds": 20,
+      "nmi_mean": 0.3017808624291245,
+      "nmi_sd": 0.011716723144380398,
+      "nmi_min": 0.29657836842907226,
+      "nmi_max": 0.3504865120730165,
+      "jaccard_min3_mean": 0.1130854998317443,
+      "jaccard_min3_sd": 0.005917728893831432,
+      "n_communities_min": 4,
+      "n_communities_max": 5
+    },
+    "resolution_sweep": [
+      {
+        "resolution": 0.5,
+        "n_detected_communities": 5,
+        "overlapping_nmi": 0.35102627648321105,
+        "avg_best_jaccard_min3": 0.13033326959441893
+      },
+      {
+        "resolution": 1.0,
+        "n_detected_communities": 4,
+        "overlapping_nmi": 0.2976891240383963,
+        "avg_best_jaccard_min3": 0.11066603663144292
+      },
+      {
+        "resolution": 1.5,
+        "n_detected_communities": 8,
+        "overlapping_nmi": 0.30760122093687625,
+        "avg_best_jaccard_min3": 0.1432894256015239
+      },
+      {
+        "resolution": 2.0,
+        "n_detected_communities": 27,
+        "overlapping_nmi": 0.129134591169892,
+        "avg_best_jaccard_min3": 0.16794436818886901
+      },
+      {
+        "resolution": 3.0,
+        "n_detected_communities": 121,
+        "overlapping_nmi": 0.07133554029187783,
+        "avg_best_jaccard_min3": 0.20274368579721466
+      },
+      {
+        "resolution": 5.0,
+        "n_detected_communities": 211,
+        "overlapping_nmi": 0.08341692672303191,
+        "avg_best_jaccard_min3": 0.25119304254754476
+      }
+    ],
+    "jaccard_matches": [
+      {
+        "circle": "circle0",
+        "circle_size": 7,
+        "best_match_community": 0,
+        "jaccard": 0.019455252918287938
+      },
+      {
+        "circle": "circle1",
+        "circle_size": 70,
+        "best_match_community": 3,
+        "jaccard": 0.7721518987341772
+      },
+      {
+        "circle": "circle2",
+        "circle_size": 1,
+        "best_match_community": 2,
+        "jaccard": 0.006134969325153374
+      },
+      {
+        "circle": "circle3",
+        "circle_size": 4,
+        "best_match_community": 1,
+        "jaccard": 0.018018018018018018
+      },
+      {
+        "circle": "circle4",
+        "circle_size": 11,
+        "best_match_community": 2,
+        "jaccard": 0.03571428571428571
+      },
+      {
+        "circle": "circle5",
+        "circle_size": 6,
+        "best_match_community": 0,
+        "jaccard": 0.023529411764705882
+      },
+      {
+        "circle": "circle6",
+        "circle_size": 3,
+        "best_match_community": 0,
+        "jaccard": 0.011764705882352941
+      },
+      {
+        "circle": "circle7",
+        "circle_size": 12,
+        "best_match_community": 0,
+        "jaccard": 0.047058823529411764
+      },
+      {
+        "circle": "circle8",
+        "circle_size": 10,
+        "best_match_community": 0,
+        "jaccard": 0.027131782945736434
+      },
+      {
+        "circle": "circle9",
+        "circle_size": 1,
+        "best_match_community": 2,
+        "jaccard": 0.006134969325153374
+      },
+      {
+        "circle": "circle10",
+        "circle_size": 27,
+        "best_match_community": 2,
+        "jaccard": 0.061452513966480445
+      },
+      {
+        "circle": "circle11",
+        "circle_size": 19,
+        "best_match_community": 0,
+        "jaccard": 0.07450980392156863
+      },
+      {
+        "circle": "circle12",
+        "circle_size": 7,
+        "best_match_community": 1,
+        "jaccard": 0.022321428571428572
+      },
+      {
+        "circle": "circle13",
+        "circle_size": 4,
+        "best_match_community": 2,
+        "jaccard": 0.018292682926829267
+      },
+      {
+        "circle": "circle14",
+        "circle_size": 4,
+        "best_match_community": 1,
+        "jaccard": 0.008928571428571428
+      },
+      {
+        "circle": "circle15",
+        "circle_size": 50,
+        "best_match_community": 2,
+        "jaccard": 0.13297872340425532
+      },
+      {
+        "circle": "circle16",
+        "circle_size": 7,
+        "best_match_community": 2,
+        "jaccard": 0.04294478527607362
+      },
+      {
+        "circle": "circle17",
+        "circle_size": 4,
+        "best_match_community": 1,
+        "jaccard": 0.008928571428571428
+      },
+      {
+        "circle": "circle18",
+        "circle_size": 3,
+        "best_match_community": 2,
+        "jaccard": 0.012195121951219513
+      },
+      {
+        "circle": "circle19",
+        "circle_size": 1,
+        "best_match_community": 0,
+        "jaccard": 0.00392156862745098
+      },
+      {
+        "circle": "circle20",
+        "circle_size": 232,
+        "best_match_community": 1,
+        "jaccard": 0.9319148936170213
+      },
+      {
+        "circle": "circle21",
+        "circle_size": 60,
+        "best_match_community": 0,
+        "jaccard": 0.21153846153846154
+      },
+      {
+        "circle": "circle22",
+        "circle_size": 1,
+        "best_match_community": 0,
+        "jaccard": 0.00392156862745098
+      },
+      {
+        "circle": "circle23",
+        "circle_size": 7,
+        "best_match_community": 2,
+        "jaccard": 0.030303030303030304
+      },
+      {
+        "circle": "circle24",
+        "circle_size": 1,
+        "best_match_community": 2,
+        "jaccard": 0.006134969325153374
+      },
+      {
+        "circle": "circle25",
+        "circle_size": 1,
+        "best_match_community": 2,
+        "jaccard": 0.006134969325153374
+      },
+      {
+        "circle": "circle26",
+        "circle_size": 5,
+        "best_match_community": 0,
+        "jaccard": 0.015625
+      },
+      {
+        "circle": "circle27",
+        "circle_size": 20,
+        "best_match_community": 2,
+        "jaccard": 0.09580838323353294
+      },
+      {
+        "circle": "circle28",
+        "circle_size": 1,
+        "best_match_community": 1,
+        "jaccard": 0.0045045045045045045
+      },
+      {
+        "circle": "circle29",
+        "circle_size": 5,
+        "best_match_community": 0,
+        "jaccard": 0.0196078431372549
+      },
+      {
+        "circle": "circle30",
+        "circle_size": 4,
+        "best_match_community": 2,
+        "jaccard": 0.024539877300613498
+      },
+      {
+        "circle": "circle31",
+        "circle_size": 14,
+        "best_match_community": 3,
+        "jaccard": 0.10526315789473684
+      },
+      {
+        "circle": "circle32",
+        "circle_size": 6,
+        "best_match_community": 2,
+        "jaccard": 0.03048780487804878
+      },
+      {
+        "circle": "circle33",
+        "circle_size": 12,
+        "best_match_community": 0,
+        "jaccard": 0.04296875
+      },
+      {
+        "circle": "circle34",
+        "circle_size": 10,
+        "best_match_community": 2,
+        "jaccard": 0.06134969325153374
+      },
+      {
+        "circle": "circle35",
+        "circle_size": 11,
+        "best_match_community": 0,
+        "jaccard": 0.0390625
+      },
+      {
+        "circle": "circle36",
+        "circle_size": 75,
+        "best_match_community": 2,
+        "jaccard": 0.14423076923076922
+      },
+      {
+        "circle": "circle37",
+        "circle_size": 5,
+        "best_match_community": 0,
+        "jaccard": 0.0196078431372549
+      },
+      {
+        "circle": "circle38",
+        "circle_size": 133,
+        "best_match_community": 0,
+        "jaccard": 0.515625
+      },
+      {
+        "circle": "circle39",
+        "circle_size": 4,
+        "best_match_community": 0,
+        "jaccard": 0.01171875
+      },
+      {
+        "circle": "circle40",
+        "circle_size": 15,
+        "best_match_community": 0,
+        "jaccard": 0.058823529411764705
+      },
+      {
+        "circle": "circle41",
+        "circle_size": 161,
+        "best_match_community": 2,
+        "jaccard": 0.5
+      },
+      {
+        "circle": "circle42",
+        "circle_size": 14,
+        "best_match_community": 0,
+        "jaccard": 0.05078125
+      },
+      {
+        "circle": "circle43",
+        "circle_size": 4,
+        "best_match_community": 3,
+        "jaccard": 0.0136986301369863
+      },
+      {
+        "circle": "circle44",
+        "circle_size": 8,
+        "best_match_community": 1,
+        "jaccard": 0.036036036036036036
+      },
+      {
+        "circle": "circle45",
+        "circle_size": 5,
+        "best_match_community": 0,
+        "jaccard": 0.0196078431372549
+      }
+    ]
+  },
+  "3437": {
+    "ego_id": 3437,
+    "n_nodes": 548,
+    "n_circles": 32,
+    "n_circles_min3": 18,
+    "n_labeled_nodes": 97,
+    "labeled_fraction": 0.1773308957952468,
+    "seed": 42,
+    "n_detected_communities": 8,
+    "avg_best_jaccard_all": 0.2628997488418444,
+    "avg_best_jaccard_min3": 0.4159313825245198,
+    "overlapping_nmi": 0.40524871816269914,
+    "stability": {
+      "n_seeds": 20,
+      "nmi_mean": 0.3931040371096786,
+      "nmi_sd": 0.018043128319124736,
+      "nmi_min": 0.3527034947116333,
+      "nmi_max": 0.42069020068684937,
+      "jaccard_min3_mean": 0.39875294811221157,
+      "jaccard_min3_sd": 0.023470649184884847,
+      "n_communities_min": 7,
+      "n_communities_max": 9
+    },
+    "resolution_sweep": [
+      {
+        "resolution": 0.5,
+        "n_detected_communities": 7,
+        "overlapping_nmi": 0.47168344236969095,
+        "avg_best_jaccard_min3": 0.3846860292938724
+      },
+      {
+        "resolution": 1.0,
+        "n_detected_communities": 8,
+        "overlapping_nmi": 0.3514037027175705,
+        "avg_best_jaccard_min3": 0.36275484462790963
+      },
+      {
+        "resolution": 1.5,
+        "n_detected_communities": 11,
+        "overlapping_nmi": 0.4040424217403238,
+        "avg_best_jaccard_min3": 0.478817240052938
+      },
+      {
+        "resolution": 2.0,
+        "n_detected_communities": 13,
+        "overlapping_nmi": 0.39147822220137063,
+        "avg_best_jaccard_min3": 0.47543961540338353
+      },
+      {
+        "resolution": 3.0,
+        "n_detected_communities": 19,
+        "overlapping_nmi": 0.3445005299829613,
+        "avg_best_jaccard_min3": 0.49254421504421503
+      },
+      {
+        "resolution": 5.0,
+        "n_detected_communities": 41,
+        "overlapping_nmi": 0.3539555563078034,
+        "avg_best_jaccard_min3": 0.43370089786756455
+      }
+    ],
+    "jaccard_matches": [
+      {
+        "circle": "circle0",
+        "circle_size": 9,
+        "best_match_community": 3,
+        "jaccard": 0.8888888888888888
+      },
+      {
+        "circle": "circle1",
+        "circle_size": 4,
+        "best_match_community": 0,
+        "jaccard": 0.11764705882352941
+      },
+      {
+        "circle": "circle2",
+        "circle_size": 7,
+        "best_match_community": 1,
+        "jaccard": 0.3333333333333333
+      },
+      {
+        "circle": "circle3",
+        "circle_size": 24,
+        "best_match_community": 2,
+        "jaccard": 0.46153846153846156
+      },
+      {
+        "circle": "circle4",
+        "circle_size": 11,
+        "best_match_community": 2,
+        "jaccard": 0.3888888888888889
+      },
+      {
+        "circle": "circle5",
+        "circle_size": 7,
+        "best_match_community": 2,
+        "jaccard": 0.3125
+      },
+      {
+        "circle": "circle6",
+        "circle_size": 1,
+        "best_match_community": 0,
+        "jaccard": 0.029411764705882353
+      },
+      {
+        "circle": "circle7",
+        "circle_size": 2,
+        "best_match_community": 1,
+        "jaccard": 0.09523809523809523
+      },
+      {
+        "circle": "circle8",
+        "circle_size": 3,
+        "best_match_community": 0,
+        "jaccard": 0.08823529411764706
+      },
+      {
+        "circle": "circle9",
+        "circle_size": 1,
+        "best_match_community": 2,
+        "jaccard": 0.07142857142857142
+      },
+      {
+        "circle": "circle10",
+        "circle_size": 1,
+        "best_match_community": 0,
+        "jaccard": 0.029411764705882353
+      },
+      {
+        "circle": "circle11",
+        "circle_size": 9,
+        "best_match_community": 5,
+        "jaccard": 0.7777777777777778
+      },
+      {
+        "circle": "circle12",
+        "circle_size": 3,
+        "best_match_community": 0,
+        "jaccard": 0.08823529411764706
+      },
+      {
+        "circle": "circle13",
+        "circle_size": 5,
+        "best_match_community": 0,
+        "jaccard": 0.14705882352941177
+      },
+      {
+        "circle": "circle14",
+        "circle_size": 50,
+        "best_match_community": 0,
+        "jaccard": 0.68
+      },
+      {
+        "circle": "circle15",
+        "circle_size": 10,
+        "best_match_community": 4,
+        "jaccard": 0.8
+      },
+      {
+        "circle": "circle16",
+        "circle_size": 3,
+        "best_match_community": 7,
+        "jaccard": 1.0
+      },
+      {
+        "circle": "circle17",
+        "circle_size": 2,
+        "best_match_community": 3,
+        "jaccard": 0.1111111111111111
+      },
+      {
+        "circle": "circle18",
+        "circle_size": 6,
+        "best_match_community": 0,
+        "jaccard": 0.17647058823529413
+      },
+      {
+        "circle": "circle19",
+        "circle_size": 7,
+        "best_match_community": 2,
+        "jaccard": 0.5
+      },
+      {
+        "circle": "circle20",
+        "circle_size": 1,
+        "best_match_community": 0,
+        "jaccard": 0.029411764705882353
+      },
+      {
+        "circle": "circle21",
+        "circle_size": 1,
+        "best_match_community": 0,
+        "jaccard": 0.029411764705882353
+      },
+      {
+        "circle": "circle22",
+        "circle_size": 4,
+        "best_match_community": 4,
+        "jaccard": 0.3333333333333333
+      },
+      {
+        "circle": "circle23",
+        "circle_size": 1,
+        "best_match_community": 1,
+        "jaccard": 0.047619047619047616
+      },
+      {
+        "circle": "circle24",
+        "circle_size": 2,
+        "best_match_community": 2,
+        "jaccard": 0.06666666666666667
+      },
+      {
+        "circle": "circle25",
+        "circle_size": 9,
+        "best_match_community": 1,
+        "jaccard": 0.25
+      },
+      {
+        "circle": "circle26",
+        "circle_size": 2,
+        "best_match_community": 2,
+        "jaccard": 0.14285714285714285
+      },
+      {
+        "circle": "circle27",
+        "circle_size": 1,
+        "best_match_community": 3,
+        "jaccard": 0.125
+      },
+      {
+        "circle": "circle28",
+        "circle_size": 1,
+        "best_match_community": 2,
+        "jaccard": 0.07142857142857142
+      },
+      {
+        "circle": "circle29",
+        "circle_size": 1,
+        "best_match_community": 1,
+        "jaccard": 0.047619047619047616
+      },
+      {
+        "circle": "circle30",
+        "circle_size": 1,
+        "best_match_community": 0,
+        "jaccard": 0.029411764705882353
+      },
+      {
+        "circle": "circle31",
+        "circle_size": 3,
+        "best_match_community": 1,
+        "jaccard": 0.14285714285714285
+      }
+    ]
+  },
+  "3980": {
+    "ego_id": 3980,
+    "n_nodes": 60,
+    "n_circles": 17,
+    "n_circles_min3": 6,
+    "n_labeled_nodes": 58,
+    "labeled_fraction": 0.9830508474576272,
+    "seed": 42,
+    "n_detected_communities": 4,
+    "avg_best_jaccard_all": 0.12992465424825098,
+    "avg_best_jaccard_min3": 0.2520066889632107,
+    "overlapping_nmi": 0.16115468580691483,
+    "stability": {
+      "n_seeds": 20,
+      "nmi_mean": 0.15801887529526368,
+      "nmi_sd": 0.05002142640895409,
+      "nmi_min": 0.1066999210841112,
+      "nmi_max": 0.29077976304052755,
+      "jaccard_min3_mean": 0.30126046150023134,
+      "jaccard_min3_sd": 0.06961372178334256,
+      "n_communities_min": 4,
+      "n_communities_max": 6
+    },
+    "resolution_sweep": [
+      {
+        "resolution": 0.5,
+        "n_detected_communities": 2,
+        "overlapping_nmi": 0.09471644087871511,
+        "avg_best_jaccard_min3": 0.18306711302407142
+      },
+      {
+        "resolution": 1.0,
+        "n_detected_communities": 4,
+        "overlapping_nmi": 0.1066999210841112,
+        "avg_best_jaccard_min3": 0.23391400266400267
+      },
+      {
+        "resolution": 1.5,
+        "n_detected_communities": 6,
+        "overlapping_nmi": 0.25861958086409187,
+        "avg_best_jaccard_min3": 0.44461200031852205
+      },
+      {
+        "resolution": 2.0,
+        "n_detected_communities": 11,
+        "overlapping_nmi": 0.282709809696721,
+        "avg_best_jaccard_min3": 0.5295893719806763
+      },
+      {
+        "resolution": 3.0,
+        "n_detected_communities": 14,
+        "overlapping_nmi": 0.34163048728213874,
+        "avg_best_jaccard_min3": 0.5223429951690821
+      },
+      {
+        "resolution": 5.0,
+        "n_detected_communities": 23,
+        "overlapping_nmi": 0.3889352659393146,
+        "avg_best_jaccard_min3": 0.45292207792207795
+      }
+    ],
+    "jaccard_matches": [
+      {
+        "circle": "circle0",
+        "circle_size": 2,
+        "best_match_community": 2,
+        "jaccard": 0.07692307692307693
+      },
+      {
+        "circle": "circle1",
+        "circle_size": 2,
+        "best_match_community": 0,
+        "jaccard": 0.08695652173913043
+      },
+      {
+        "circle": "circle2",
+        "circle_size": 1,
+        "best_match_community": 2,
+        "jaccard": 0.08333333333333333
+      },
+      {
+        "circle": "circle3",
+        "circle_size": 3,
+        "best_match_community": 0,
+        "jaccard": 0.13043478260869565
+      },
+      {
+        "circle": "circle4",
+        "circle_size": 1,
+        "best_match_community": 0,
+        "jaccard": 0.043478260869565216
+      },
+      {
+        "circle": "circle5",
+        "circle_size": 1,
+        "best_match_community": 0,
+        "jaccard": 0.043478260869565216
+      },
+      {
+        "circle": "circle6",
+        "circle_size": 22,
+        "best_match_community": 2,
+        "jaccard": 0.3076923076923077
+      },
+      {
+        "circle": "circle7",
+        "circle_size": 1,
+        "best_match_community": 0,
+        "jaccard": 0.043478260869565216
+      },
+      {
+        "circle": "circle8",
+        "circle_size": 4,
+        "best_match_community": 1,
+        "jaccard": 0.15
+      },
+      {
+        "circle": "circle9",
+        "circle_size": 6,
+        "best_match_community": 1,
+        "jaccard": 0.25
+      },
+      {
+        "circle": "circle10",
+        "circle_size": 4,
+        "best_match_community": 0,
+        "jaccard": 0.17391304347826086
+      },
+      {
+        "circle": "circle11",
+        "circle_size": 2,
+        "best_match_community": 0,
+        "jaccard": 0.08695652173913043
+      },
+      {
+        "circle": "circle12",
+        "circle_size": 1,
+        "best_match_community": 0,
+        "jaccard": 0.043478260869565216
+      },
+      {
+        "circle": "circle13",
+        "circle_size": 1,
+        "best_match_community": 2,
+        "jaccard": 0.08333333333333333
+      },
+      {
+        "circle": "circle14",
+        "circle_size": 1,
+        "best_match_community": 1,
+        "jaccard": 0.05263157894736842
+      },
+      {
+        "circle": "circle15",
+        "circle_size": 1,
+        "best_match_community": 1,
+        "jaccard": 0.05263157894736842
+      },
+      {
+        "circle": "circle16",
+        "circle_size": 5,
+        "best_match_community": 3,
+        "jaccard": 0.5
+      }
+    ]
+  }
+}
