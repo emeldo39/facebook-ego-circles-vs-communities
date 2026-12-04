@@ -12,7 +12,7 @@ RESULTS_DIR = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "re
 
 
 def pagerank_on_undirected(G, alpha=0.85, beta=1.0):
-    """Feeds each undirected edge to the Assignment 3 solver as both
+    """Feeds each undirected edge to the PageRank solver as both
     directed edges, so the solver's A matrix (edge from j to i) is
     symmetric, matching an undirected graph."""
     edges = set()

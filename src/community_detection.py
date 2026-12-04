@@ -1,7 +1,7 @@
 """Phase 3: Louvain community detection per ego-network, scored against
 ground-truth circles with overlapping NMI (LFK) and best-match Jaccard.
 Run per ego-network, not on the merged graph, since circles are defined
-per ego (per the proposal's stated scope).
+per ego, since circles and feature indices are only defined per ego.
 
 Changes from the first version:
   * the headline partition is the seeded, cached one from partitions.py,

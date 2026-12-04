@@ -49,7 +49,7 @@ well under a minute.
 - `data_loader.py` -- loads the combined graph, per-ego graphs, circles,
   and features. Every other script imports this.
 - `algorithms.py` -- hand-implemented BFS, Brandes betweenness, and the
-  Assignment 3 PageRank solver (adapted for undirected graphs). Cross-checked
+  power-iteration PageRank solver (adapted for undirected graphs). Cross-checked
   against networkx's reference implementations.
 - `partitions.py` -- seeded, cached Louvain partitions shared by Phases 3 and 4.
 - `degree_distribution.py`, `small_world.py`, `centrality.py`,

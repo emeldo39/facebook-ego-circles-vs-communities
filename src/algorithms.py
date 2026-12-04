@@ -58,7 +58,7 @@ def brandes_betweenness(G):
 
 
 def pagerank(edges, vertices, alpha, beta):
-    """PageRank solver carried over from Assignment 3, adapted to take an
+    """Power-iteration PageRank solver, adapted to take an
     edge iterable directly (an undirected edge {u, v} is passed in as both
     (u, v) and (v, u) by the caller, so each direction is a 'real' directed
     edge for this solver)."""

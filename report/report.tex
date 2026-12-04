@@ -65,18 +65,18 @@ size-matched random groups, to connect structural and attribute-based
 notions of ``community.''
 
 \section{Algorithms implemented}
-Per the proposal, breadth-first search and Brandes' betweenness-centrality
+Breadth-first search and Brandes' betweenness-centrality
 algorithm \cite{brandes2001} are hand-implemented (\texttt{algorithms.py}),
-along with the PageRank solver from Assignment 3, adapted for undirected
+along with a power-iteration PageRank solver~\cite{page1999}, adapted for undirected
 graphs by feeding each edge to the solver in both directions. Both
-hand-implementations were cross-checked against \texttt{networkx}'s
+hand-implementations were cross-checked against \texttt{networkx}'s~\cite{hagberg2008}
 reference implementations on the karate-club graph and a random graph
 before being trusted at scale (maximum difference $\approx 10^{-14}$,
 floating-point noise only). Diameter and average path length use exact
 all-pairs BFS with the hand-implemented routine (about 30\,s per graph on
 the 4039-node graph), so no sampling or approximation was needed.
 
-Louvain modularity maximization uses \texttt{python-louvain}. Louvain is
+Louvain modularity maximization~\cite{blondel2008} uses \texttt{python-louvain}. Louvain is
 randomized, so a fixed seed is used and the resulting partition is cached
 and shared by every downstream analysis (\texttt{partitions.py}); the
 reported match scores are also rerun over 20 seeds to measure their
@@ -86,7 +86,7 @@ its resolution parameter inconsistently for $\gamma\neq1$ (to the null-model
 term when moving nodes, but to the internal-edge term when deciding whether
 a pass improved modularity), which produced non-monotonic,
 singleton-heavy partitions in testing. Overlapping NMI uses \texttt{cdlib}'s
-implementation of the Lan\-chi\-net\-ti--For\-tu\-na\-to--Kert\'esz (LFK) measure,
+implementation of the Lan\-chi\-net\-ti--For\-tu\-na\-to--Kert\'esz (LFK) measure~\cite{lancichinetti2009},
 sanity-checked on toy covers (identical covers score 1.0, a shuffled cover
 scores near 0) before use. The feature analysis uses a Monte Carlo null
 model: 500 random same-size groups per circle, drawn from the same ego's
@@ -104,7 +104,7 @@ and close to the configuration-model baseline (which preserves the real
 degree sequence by construction).}
 \label{fig:ccdf}
 \end{figure}
-A maximum-likelihood power-law fit (Figure~\ref{fig:ccdf}) gives
+A maximum-likelihood power-law fit~\cite{clauset2009,alstott2014} (Figure~\ref{fig:ccdf}) gives
 $\alpha=2.51$, $k_{\min}=47$. Directly comparing against a lognormal
 alternative, the power law is \emph{rejected}: the log-likelihood ratio is
 $-7.92$ in the lognormal's favor, with $p < 10^{-14}$ (and $-10.0$,
@@ -118,6 +118,7 @@ the extreme end of the tail is a data-collection artifact of how
 ego-networks are assembled, not organic popularity.
 
 \subsection{Small-world structure}
+A small-world network combines high clustering with short paths~\cite{watts1998}.
 \begin{table}[H]
 \centering\small
 \begin{tabular}{lcccc}
@@ -137,7 +138,7 @@ model). All path lengths are exact all-pairs BFS, not estimates.}
 \end{table}
 The real graph's clustering is $56\times$ the Erd\H{o}s--R\'enyi baseline,
 but that comparison is confounded by degree heterogeneity. The
-configuration model controls for this by preserving the exact degree
+configuration model~\cite{molloy1995} controls for this by preserving the exact degree
 sequence: against it, clustering is still $11\times$ higher
 ($0.606$ vs.\ $0.054$), while paths are only $1.4\times$ longer ($3.69$
 vs.\ $2.63$). The small-world coefficient
@@ -165,8 +166,8 @@ tail and the path lengths, now visible in every centrality measure.
 Rankings restricted to non-ego users are reported separately in
 \texttt{results/centrality\_top20.json} for this reason.
 
-The proposal predicted PageRank would track degree closely on an
-undirected graph. The rank correlation confirms this (Spearman
+On an undirected graph, PageRank is expected to track degree
+closely. The rank correlation confirms this (Spearman
 $\rho=0.85$, both with and without egos), while the linear Pearson
 correlation is lower ($r=0.68$; $0.69$ without egos). The gap is not caused
 by the ego hubs --- removing them leaves both values essentially unchanged --- but by a
@@ -340,7 +341,7 @@ Finally, only Louvain was evaluated; an overlapping community-detection
 method would be the natural next comparison given the nesting observed in
 Section~\ref{sec:louvain}.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{mcauley2012} J.~McAuley and J.~Leskovec, ``Learning to Discover
 Social Circles in Ego Networks,'' \emph{Advances in Neural Information
 Processing Systems 25} (NIPS 2012).
@@ -349,7 +350,32 @@ Centrality,'' \emph{Journal of Mathematical Sociology}, 25(2):163--177,
 2001.
 \bibitem{humphries2008} M.~D.~Humphries and K.~Gurney, ``Network
 `Small-World-Ness': A Quantitative Method for Determining Canonical Network
-Equivalence,'' \emph{PLoS ONE}, 3(4):e0002002, 2008.
+Equivalence,'' \emph{PLoS ONE}, 3(4):e0002051, 2008.
+\bibitem{blondel2008} V.~D.~Blondel, J.-L.~Guillaume, R.~Lambiotte, and
+E.~Lefebvre, ``Fast Unfolding of Communities in Large Networks,''
+\emph{Journal of Statistical Mechanics}, P10008, 2008.
+\bibitem{lancichinetti2009} A.~Lancichinetti, S.~Fortunato, and
+J.~Kert\'esz, ``Detecting the Overlapping and Hierarchical Community
+Structure in Complex Networks,'' \emph{New Journal of Physics}, 11:033015,
+2009.
+\bibitem{clauset2009} A.~Clauset, C.~R.~Shalizi, and M.~E.~J.~Newman,
+``Power-Law Distributions in Empirical Data,'' \emph{SIAM Review},
+51(4):661--703, 2009.
+\bibitem{alstott2014} J.~Alstott, E.~Bullmore, and D.~Plenz, ``powerlaw: A
+Python Package for Analysis of Heavy-Tailed Distributions,'' \emph{PLoS
+ONE}, 9(1):e85777, 2014.
+\bibitem{molloy1995} M.~Molloy and B.~Reed, ``A Critical Point for Random
+Graphs with a Given Degree Sequence,'' \emph{Random Structures \&
+Algorithms}, 6(2--3):161--180, 1995.
+\bibitem{watts1998} D.~J.~Watts and S.~H.~Strogatz, ``Collective Dynamics of
+`Small-World' Networks,'' \emph{Nature}, 393:440--442, 1998.
+\bibitem{page1999} L.~Page, S.~Brin, R.~Motwani, and T.~Winograd, ``The
+PageRank Citation Ranking: Bringing Order to the Web,'' Technical Report,
+Stanford InfoLab, 1999.
+\bibitem{hagberg2008} A.~A.~Hagberg, D.~A.~Schult, and P.~J.~Swart,
+``Exploring Network Structure, Dynamics, and Function Using NetworkX,''
+\emph{Proceedings of the 7th Python in Science Conference (SciPy)},
+11--15, 2008.
 \end{thebibliography}
 
 \end{document}
