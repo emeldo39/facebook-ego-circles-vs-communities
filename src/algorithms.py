@@ -1,5 +1,5 @@
-"""Hand-implemented graph algorithms (BFS, Brandes betweenness, PageRank),
-as committed in the project proposal. Each takes a networkx Graph only as
+"""Hand-implemented graph algorithms (BFS, Brandes betweenness, PageRank).
+Each takes a networkx Graph only as
 an adjacency source (G[u] for neighbors) -- the traversal/ranking logic
 itself is not delegated to a networkx algorithm."""
 from collections import deque
@@ -58,7 +58,8 @@ def brandes_betweenness(G):
 
 
 def pagerank(edges, vertices, alpha, beta):
-    """Power-iteration PageRank solver, adapted to take an
+    """Linear-algebra PageRank solver: solves (I - alpha*M)x = beta*1 directly
+    via matrix inversion (matching the lecture's formulation), adapted to take an
     edge iterable directly (an undirected edge {u, v} is passed in as both
     (u, v) and (v, u) by the caller, so each direction is a 'real' directed
     edge for this solver)."""

@@ -67,7 +67,8 @@ notions of ``community.''
 \section{Algorithms implemented}
 Breadth-first search and Brandes' betweenness-centrality
 algorithm \cite{brandes2001} are hand-implemented (\texttt{algorithms.py}),
-along with a power-iteration PageRank solver~\cite{page1999}, adapted for undirected
+along with a linear-algebra PageRank solver~\cite{page1999} that solves
+$(I-\alpha M)x=\beta\mathbf{1}$ directly via matrix inversion, adapted for undirected
 graphs by feeding each edge to the solver in both directions. Both
 hand-implementations were cross-checked against \texttt{networkx}'s~\cite{hagberg2008}
 reference implementations on the karate-club graph and a random graph
@@ -126,14 +127,17 @@ A small-world network combines high clustering with short paths~\cite{watts1998}
  & $n$ & clustering $C$ & diameter & avg.\ path $L$ \\
 \midrule
 ego-Facebook (combined) & 4039 & 0.606 & 8 & 3.69 \\
-ego-Facebook (10 egos removed, largest comp.) & 3732 & 0.534 & 17 & 5.34 \\
+ego-Facebook (10 egos removed) & 4029 & 0.534 & 17$^{*}$ & 5.34$^{*}$ \\
 Erd\H{o}s--R\'enyi (analytical, matched $n,\langle k\rangle$) & 4039 & 0.011 & --- & 2.20 \\
 configuration model (real degree seq., mean of 3) & 4039 & 0.054 & 6 & 2.63 \\
 \bottomrule
 \end{tabular}
 \caption{Small-world comparison. $C$ is the average local clustering
 coefficient (global transitivity: 0.519 real vs.\ 0.051 configuration
-model). All path lengths are exact all-pairs BFS, not estimates.}
+model). All path lengths are exact all-pairs BFS, not estimates.
+$^{*}$Diameter and average path length for the ego-removed graph are
+computed on its largest remaining component (3732 of 4029 nodes); $C$ and
+transitivity use the full remaining graph, including smaller fragments.}
 \label{tab:smallworld}
 \end{table}
 The real graph's clustering is $56\times$ the Erd\H{o}s--R\'enyi baseline,
@@ -204,10 +208,12 @@ $\gamma=1$), which suggests a granularity mismatch: perhaps modularity
 maximization merges users' fine-grained groups. A resolution sweep tests
 this directly (Figure~\ref{fig:sweep}), and the answer is mostly no.
 Raising $\gamma$ to produce many more communities (up to 211) improves NMI
-for only one ego (3980: $0.11\to0.39$); for most egos NMI falls, most
-sharply for ego 1912, the ego with the most circles ($0.30\to0.08$ as the
-community count goes from 4 to 211). For seven of the ten egos the best NMI
-occurs at the \emph{coarsest} setting tested ($\gamma=0.5$).
+by more than a marginal amount for only one ego (3980: $0.11\to0.39$); two
+others shift by less than $0.03$ (ego 686: $0.14\to0.16$; ego 3437:
+$0.35\to0.35$), and for the rest NMI falls, most sharply for ego 1912, the
+ego with the most circles ($0.30\to0.08$ as the community count goes from 4
+to 211). For seven of the ten egos the best NMI occurs at the
+\emph{coarsest} setting tested ($\gamma=0.5$).
 
 \begin{figure}[H]
 \centering
