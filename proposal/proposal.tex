@@ -2,14 +2,17 @@
 \usepackage[margin=0.5in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{enumitem}
 \usepackage{booktabs}
 \setlist{itemsep=0pt, topsep=1pt, parsep=0pt}
+\makeatletter\renewcommand\@makefntext[1]{\noindent\scriptsize\@makefnmark#1}\makeatother
+\setlength{\footnotesep}{6pt}\setlength{\skip\footins}{6pt}
 
 \title{\vspace{-1.5em}COMP 6917 Project Proposal: Structure vs.\ Self-Defined\\
 Circles in Facebook Ego-Networks}
-\author{Chiemerie Obijiaku \\ Reg. No. 202492457}
-\date{Fall 2026}
+\author{Chiemerie Obijiaku \quad Reg. No. 202492457 \quad Fall 2026}
+\date{}
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
@@ -17,12 +20,11 @@ Circles in Facebook Ego-Networks}
 
 \begin{document}
 \maketitle
-\vspace{-2.3em}
+\vspace{-2.0em}
 
 \textbf{Research question.} Do communities found from network structure
 alone match the circles users define for themselves, and which profile
-features explain where they diverge? Every metric below serves this
-question.
+features explain where they diverge?
 
 \textbf{Dataset.} SNAP \emph{ego-Facebook} dataset
 (snap.stanford.edu/data/ego-Facebook.html), introduced by McAuley and
@@ -37,39 +39,36 @@ modularity scores alone.
 
 \textbf{Graph model.} A simple, undirected, unweighted graph $G=(V,E)$:
 vertices are anonymized users, edges are mutual friendships. The combined
-graph is a single connected component, so diameter and average path length
-are well-defined without restricting to a giant component.
+graph is one connected component, so distances are well-defined.
 
 \textbf{Planned metrics and algorithms.}
 \begin{itemize}
   \item \emph{Degree distribution}: CCDF plot plus a maximum-likelihood tail
-  fit (a log-log straight-line fit alone is unreliable for heavy tails),
+  fit\footnote{A.~Clauset, C.~R.~Shalizi, and M.~E.~J.~Newman, ``Power-Law Distributions in Empirical Data,'' \emph{SIAM Review}, 51(4):661--703, 2009.} (a log-log straight-line fit alone is unreliable for heavy tails),
   compared against an Erd\H{o}s--R\'enyi graph (matched $|V|,|E|$) and a
-  configuration-model random graph (same degree sequence, which already
+  configuration-model random graph\footnote{M.~Molloy and B.~Reed, ``A Critical Point for Random Graphs with a Given Degree Sequence,'' \emph{Random Structures \& Algorithms}, 6(2--3):161--180, 1995.} (same degree sequence, which already
   fixes $|E|$).
-  \item \emph{Small-world properties}: clustering, diameter, average
+  \item \emph{Small-world properties}\footnote{D.~J.~Watts and S.~H.~Strogatz, ``Collective Dynamics of `Small-World' Networks,'' \emph{Nature}, 393:440--442, 1998.}: clustering, diameter, average
   shortest path length (BFS from every vertex), benchmarked against a
   random graph of the same size and average degree, not $\log|V|$ directly
   (see Preliminary results).
-  \item \emph{Centrality}: degree, Brandes betweenness, eigenvector/PageRank.
+  \item \emph{Centrality}: degree, Brandes betweenness\footnote{U.~Brandes, ``A Faster Algorithm for Betweenness Centrality,'' \emph{Journal of Mathematical Sociology}, 25(2):163--177, 2001.}, PageRank\footnote{L.~Page, S.~Brin, R.~Motwani, and T.~Winograd, ``The PageRank Citation Ranking: Bringing Order to the Web,'' Technical Report, Stanford InfoLab, 1999.}.
   Each ego node is connected to all of its own listed friends by
   construction, so I will report rankings with and without ego nodes to
   avoid mistaking a collection artifact for a real hub. PageRank is included
   mainly as a check against degree, since the two track closely on an
   undirected graph.
-  \item \emph{Community detection}: Louvain modularity maximization, scored
-  against each ego-network's circles with overlapping NMI (circles overlap,
+  \item \emph{Community detection}: Louvain modularity maximization\footnote{V.~D.~Blondel, J.-L.~Guillaume, R.~Lambiotte, and E.~Lefebvre, ``Fast Unfolding of Communities in Large Networks,'' \emph{J.\ Stat.\ Mech.}, P10008, 2008.}, scored
+  against each ego-network's circles with overlapping NMI\footnote{A.~Lancichinetti, S.~Fortunato, and J.~Kert\'esz, ``Detecting the Overlapping and Hierarchical Community Structure in Complex Networks,'' \emph{New J.\ Phys.}, 11:033015, 2009.} (circles overlap,
   so standard NMI does not apply) and Jaccard similarity (each circle
   matched to its best-overlapping detected community). McAuley and
   Leskovec already established this comparison as the dataset's intended
   use; my contribution is explaining \emph{where} structural communities and
   user-defined circles disagree, using each ego's anonymized profile
-  features (education, work, hometown, gender, etc.) --- e.g., checking
-  whether a mismatched community disproportionately shares a feature such
-  as \texttt{education;school} (illustrative only; figures will come from
-  the data).
-  \item \emph{Implementation}: BFS, Brandes betweenness, and the Assignment
-  3 PageRank solver are hand-implemented; Louvain uses \texttt{python-louvain}.
+  features (education, work, hometown, gender, etc.).
+  \item \emph{Implementation}: BFS, Brandes betweenness, and a linear-algebra
+  PageRank solver (direct solve via matrix inversion) are hand-implemented;
+  Louvain uses \texttt{python-louvain}.
 \end{itemize}
 
 \textbf{Preliminary results.} Benchmarked against a random graph of the
@@ -89,28 +88,30 @@ Clustering $C$ & $0.606$ & $\approx \langle k\rangle/n \approx 0.011$ \\
 \end{center}
 \vspace{-6pt}
 Paths are $\sim\!1.7\times$ longer than random, but clustering is
-$\sim\!56\times$ higher --- far above what density alone predicts, and a
-genuine small-world/clustered signature. Diameter is $8$; max degree is
+$\sim\!56\times$ higher: a genuine small-world/clustered signature. Diameter is $8$; max degree is
 $1045$, held by ego node $107$, not an organically popular user (see
 below).
 
 \textbf{Expected challenges.}
 \begin{itemize}
-  \item \emph{Partial, overlapping ground truth}: circles files are
-  user-curated and not exhaustive --- not every node belongs to a labeled
-  circle, and circles overlap. Evaluation is restricted to labeled nodes and
-  scored with overlapping NMI, not a strict single-partition metric.
-  \item \emph{Ego-node bias}: each ego is connected to all of its listed
-  friends by construction, inflating degree/betweenness/PageRank rankings
-  and the apparent heavy tail. I will repeat key analyses with ego nodes
-  excluded and report rankings separately for non-ego users. Removing the
-  10 egos fragments the graph (verified: 91 components, largest holding
-  3732/4029 remaining nodes, 76 isolated); distance metrics on the
-  ego-free graph will therefore use only its largest component.
-  \item \emph{Combined graph vs.\ per-ego structure}: circles and
-  profile-feature indices are defined per ego-network (feature indices are
-  not comparable across egos), not on the merged graph, so community
-  validation runs per ego-network alongside whole-graph structural analysis.
+  \item \emph{Partial, overlapping ground truth}: circles are user-curated,
+  not exhaustive, and overlap. Evaluation is restricted to labeled nodes,
+  scored with overlapping NMI rather than a strict single-partition metric.
+  \item \emph{Ego-node bias}: each ego connects to all its listed friends by
+  construction, inflating degree/betweenness/PageRank and the apparent heavy
+  tail. I will report rankings separately with egos excluded; removing them
+  fragments the graph (91 components, largest 3732/4029 nodes), so ego-free
+  distance metrics use only that component.
+  \item \emph{Combined graph vs.\ per-ego}: circles and profile features are
+  defined per ego, so community validation runs per ego, not on the merged
+  graph.
 \end{itemize}
+
+\textbf{Timeline.} \emph{Nov 11--17:} data loading, BFS/Brandes/PageRank,
+validated against \texttt{networkx}. \emph{Nov 18--23:} degree-distribution
+and small-world analysis. \emph{Nov 24--30:} Louvain vs.\ circles (NMI,
+Jaccard). \emph{Dec 1--3:} feature-homogeneity analysis. \emph{Dec 4:}
+in-class presentation and demo. \emph{Dec 4--7:} write report.
+\emph{Dec 7:} submit report, code, and data.
 
 \end{document}
